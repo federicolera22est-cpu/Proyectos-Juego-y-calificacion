@@ -134,7 +134,7 @@
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            background: radial-gradient(circle at center, rgba(24, 24, 27, 0.55) 0%, rgba(9, 9, 11, 0.85) 100%);
+            background: radial-gradient(circle at center, rgba(24, 24, 27, 0.32) 0%, rgba(9, 9, 11, 0.65) 100%);
         }
 
         .bg-marquee-track {
@@ -150,13 +150,13 @@
         }
 
         .bg-marquee-item {
-            width: 170px;
-            height: 170px;
+            width: 185px;
+            height: 185px;
             border-radius: 1.5rem;
             overflow: hidden;
             flex-shrink: 0;
-            opacity: 0.32;
-            border: 1px solid rgba(245, 233, 200, 0.16);
+            opacity: 0.62;
+            border: 1px solid rgba(245, 233, 200, 0.25);
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
             background: rgba(39, 39, 42, 0.35);
         }
@@ -1856,24 +1856,27 @@
             const wrapper = document.getElementById('bgMarqueeWrapper');
             if (!wrapper) return;
 
-            const imagesRow1 = [
-                'imagen1fondo.png', 'imagen2fondo.png', 'imagen3fondo.png', 'imagen4fondo.png',
-                'imagen5fondo.png', 'imagen6fondo.png', 'imagen7fondo.png', 'imagen8fondo.png'
+            const baseNames = [
+                'imagen1fondo', 'imagen2fondo', 'imagen3fondo', 'imagen4fondo',
+                'imagen5fondo', 'imagen6fondo', 'imagen7fondo', 'imagen8fondo'
             ];
 
-            const imagesRow2 = [
-                'imagen5fondo.png', 'imagen6fondo.png', 'imagen7fondo.png', 'imagen8fondo.png',
-                'imagen1fondo.png', 'imagen2fondo.png', 'imagen3fondo.png', 'imagen4fondo.png'
-            ];
+            // Ruta exacta dentro de la carpeta "fotos fondo" y extensión .PNG en mayúsculas
+            const imagesRow1 = baseNames.map(n => `fotos fondo/${n}.PNG`);
+            const imagesRow2 = [...baseNames.slice(4), ...baseNames.slice(0, 4)].map(n => `fotos fondo/${n}.PNG`);
 
             const buildTrackHTML = (list, extraClass = '') => {
                 // Duplicamos el arreglo para lograr un bucle continuo sin cortes
                 const doubled = [...list, ...list];
-                const items = doubled.map(src => `
-                    <div class="bg-marquee-item">
-                        <img src="${src}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'">
-                    </div>
-                `).join('');
+                const items = doubled.map(src => {
+                    const lowerFallback = src.replace('.PNG', '.png');
+                    const rootFallback = src.replace('fotos fondo/', '');
+                    return `
+                        <div class="bg-marquee-item">
+                            <img src="${encodeURI(src)}" alt="" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='${encodeURI(lowerFallback)}';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='${encodeURI(rootFallback)}';}else{this.parentElement.style.display='none';}">
+                        </div>
+                    `;
+                }).join('');
                 return `<div class="bg-marquee-track ${extraClass}">${items}</div>`;
             };
 
