@@ -114,6 +114,76 @@
             transform: translate(-50%, -50%) scale(0.95);
         }
 
+        /* Fondo animado de imágenes desplazándose de derecha a izquierda */
+        .bg-marquee-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            gap: 1.25rem;
+            padding: 1rem 0;
+        }
+
+        /* Capa oscura sutil sobre las imágenes para mantener legibilidad total */
+        .bg-marquee-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(circle at center, rgba(24, 24, 27, 0.55) 0%, rgba(9, 9, 11, 0.85) 100%);
+        }
+
+        .bg-marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 1.25rem;
+            animation: marqueeRightToLeft 42s linear infinite;
+            will-change: transform;
+        }
+
+        .bg-marquee-track.track-slow {
+            animation-duration: 54s;
+        }
+
+        .bg-marquee-item {
+            width: 170px;
+            height: 170px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            flex-shrink: 0;
+            opacity: 0.32;
+            border: 1px solid rgba(245, 233, 200, 0.16);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            background: rgba(39, 39, 42, 0.35);
+        }
+
+        @media (min-width: 640px) {
+            .bg-marquee-item {
+                width: 230px;
+                height: 230px;
+            }
+        }
+
+        .bg-marquee-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes marqueeRightToLeft {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+            100% {
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+
         /* Canvas de confeti en pantalla completa */
         #confettiCanvas {
             position: fixed;
@@ -144,6 +214,10 @@
     </style>
 </head>
 <body class="text-slate-800 antialiased flex flex-col justify-between min-h-screen p-3 sm:p-6">
+
+    <!-- Carrusel de Fondo Animado (Derecha a Izquierda con imagen1fondo..imagen8fondo.png) -->
+    <div id="bgMarqueeWrapper" class="bg-marquee-wrapper" aria-hidden="true"></div>
+    <div class="bg-marquee-overlay" aria-hidden="true"></div>
 
     <!-- Canvas para celebración de Confeti -->
     <canvas id="confettiCanvas"></canvas>
@@ -902,13 +976,13 @@
                     checkbox.classList.remove('cursor-not-allowed');
                     checkbox.classList.add('cursor-pointer');
 
-                    label.classList.remove('opacity-65', 'cursor-not-allowed', 'bg-slate-100', 'border-slate-200');
-                    label.classList.add('cursor-pointer', 'bg-emerald-50/80', 'border-emerald-200', 'hover:bg-emerald-100/70');
+                    label.classList.remove('opacity-60', 'cursor-not-allowed', 'bg-zinc-900/70', 'border-zinc-800');
+                    label.classList.add('cursor-pointer', 'bg-emerald-500/15', 'border-emerald-400/40', 'hover:bg-emerald-500/20');
 
-                    textEl.classList.remove('text-slate-600');
-                    textEl.classList.add('text-slate-800');
+                    textEl.classList.remove('text-zinc-400');
+                    textEl.classList.add('text-emerald-200');
                     textEl.textContent = `Ya publiqué mi calificación y comentario en Google Maps para ${appSettings.businessName}.`;
-                    hint.innerHTML = '<span class="text-emerald-300 font-semibold">✓ Listo:</span> Marca la casilla de abajo para girar la ruleta.';
+                    hint.innerHTML = '<span class="text-emerald-400 font-semibold">✓ Listo:</span> Marcá la casilla de abajo para girar la ruleta.';
                 }
             }, 1000);
         }
@@ -943,25 +1017,37 @@
             step2.classList.remove('hidden');
             step2.classList.add('animate-pop-in');
 
-            document.getElementById('stepBadge1').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-white shadow-sm transition-all';
-            document.getElementById('stepConnector').className = 'w-8 h-0.5 bg-amber-400 rounded-full transition-all';
-            document.getElementById('stepBadge2').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-zinc-950 shadow-sm transition-all';
-            document.getElementById('stepNum2').className = 'w-4 h-4 rounded-full bg-zinc-950 text-amber-400 flex items-center justify-center text-[10px]';
+            document.getElementById('stepBadge1').className = 'flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-zinc-950 shadow-md shadow-emerald-500/20 transition-all';
+            document.getElementById('stepConnector').className = 'w-10 h-0.5 bg-amber-400 rounded-full transition-all';
+            document.getElementById('stepBadge2').className = 'flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#F5E9C8] to-amber-400 text-zinc-950 shadow-md shadow-amber-500/20 transition-all';
+            document.getElementById('stepNum2').className = 'w-4 h-4 rounded-full bg-zinc-950 text-amber-300 flex items-center justify-center text-[10px] font-black';
 
             resizeWheelCanvas();
         }
+            label.classList.add('opacity-60', 'cursor-not-allowed', 'bg-zinc-900/70', 'border-zinc-800');
+            label.classList.remove('cursor-pointer', 'bg-emerald-500/15', 'border-emerald-400/40', 'hover:bg-emerald-500/20');
 
-        // ==========================================
-        // 4. CONTROL ANTI-TRAMPAS (24 HORAS) Y PIN
-        // ==========================================
-        function getCooldownRecord() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_COOLDOWN);
-                if (!raw) return null;
-                return JSON.parse(raw);
-            } catch (e) {
-                return null;
-            }
+            textEl.classList.add('text-zinc-400');
+            textEl.classList.remove('text-emerald-200');
+            textEl.textContent = 'Primero tocá el botón de arriba para abrir Google Maps y dejar tu reseña.';
+
+            document.getElementById('mapsStatusHint').textContent = 'Primero abrí Google Maps para dejar tu reseña y luego confirmá abajo.';
+            document.getElementById('submitFeedbackBtn').disabled = true;
+
+            const spinBtn = document.getElementById('spinButton');
+            spinBtn.disabled = false;
+            spinBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            document.getElementById('spinStatusText').textContent = '¡Mucha suerte! Tenés 1 tiro disponible';
+
+            document.getElementById('cooldownSection').classList.add('hidden');
+            document.getElementById('step2Section').classList.add('hidden');
+            document.getElementById('step1Section').classList.remove('hidden');
+
+            document.getElementById('stepBadge1').className = 'flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#F5E9C8] to-amber-400 text-zinc-950 shadow-md shadow-amber-500/20 transition-all';
+            document.getElementById('stepConnector').className = 'w-10 h-0.5 bg-zinc-700 rounded-full transition-all';
+            document.getElementById('stepBadge2').className = 'flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-zinc-900/90 text-zinc-400 border border-zinc-700/80 transition-all';
+            document.getElementById('stepNum2').className = 'w-4 h-4 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center text-[10px] font-black';
+        }
         }
 
         function isCooldownActive() {
@@ -1782,6 +1868,34 @@
             }
         }
 
+        function initBackgroundMarquee() {
+            const wrapper = document.getElementById('bgMarqueeWrapper');
+            if (!wrapper) return;
+
+            const imagesRow1 = [
+                'imagen1fondo.png', 'imagen2fondo.png', 'imagen3fondo.png', 'imagen4fondo.png',
+                'imagen5fondo.png', 'imagen6fondo.png', 'imagen7fondo.png', 'imagen8fondo.png'
+            ];
+
+            const imagesRow2 = [
+                'imagen5fondo.png', 'imagen6fondo.png', 'imagen7fondo.png', 'imagen8fondo.png',
+                'imagen1fondo.png', 'imagen2fondo.png', 'imagen3fondo.png', 'imagen4fondo.png'
+            ];
+
+            const buildTrackHTML = (list, extraClass = '') => {
+                // Duplicamos el arreglo para lograr un bucle continuo sin cortes
+                const doubled = [...list, ...list];
+                const items = doubled.map(src => `
+                    <div class="bg-marquee-item">
+                        <img src="${src}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'">
+                    </div>
+                `).join('');
+                return `<div class="bg-marquee-track ${extraClass}">${items}</div>`;
+            };
+
+            wrapper.innerHTML = buildTrackHTML(imagesRow1) + buildTrackHTML(imagesRow2, 'track-slow');
+        }
+
         let toastTimer = null;
         function showToast(message) {
             const toast = document.getElementById('toastNotification');
@@ -1815,6 +1929,7 @@
         });
 
         window.onload = function () {
+            initBackgroundMarquee();
             applySettingsToUI();
             checkAndRenderCooldown();
         };
