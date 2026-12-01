@@ -50,33 +50,38 @@
     </script>
 
     <style>
-        /* Estilos personalizados con la identidad oscura y dorada de DON BURGA */
+        /* Estilos personalizados con la identidad oscura y dorada de DONBURGA */
         body {
-            background: radial-gradient(circle at top center, #27272a 0%, #18181b 55%, #09090b 100%);
+            background: radial-gradient(circle at top center, #1f1f23 0%, #121215 58%, #09090b 100%);
             min-height: 100vh;
             overflow-x: hidden;
             user-select: none;
         }
 
-        /* Tarjeta principal con contraste limpio */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(245, 233, 200, 0.35);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 25px rgba(245, 158, 11, 0.12);
+        /* Tarjeta principal Dark Charcoal & Gold con contraste alto y efecto cristal */
+        .dark-gourmet-card {
+            background: linear-gradient(165deg, rgba(24, 24, 27, 0.94) 0%, rgba(18, 18, 21, 0.97) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(245, 233, 200, 0.18);
+            box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.8), 0 0 32px rgba(245, 158, 11, 0.08);
         }
 
-        /* Brillo sutil dorado para el emblema de Don Burga */
+        .dark-subpanel {
+            background: rgba(12, 12, 15, 0.65);
+            border: 1px solid rgba(245, 233, 200, 0.12);
+        }
+
+        /* Brillo sutil dorado para el emblema de DONBURGA */
         .logo-glow {
-            box-shadow: 0 10px 28px -6px rgba(245, 158, 11, 0.35), 0 0 0 2px rgba(245, 233, 200, 0.25);
+            box-shadow: 0 10px 28px -6px rgba(245, 158, 11, 0.35), 0 0 0 1.5px rgba(245, 233, 200, 0.28);
         }
 
         /* Contenedor de ruleta responsivo */
         .wheel-container {
             position: relative;
             width: 100%;
-            max-width: 390px;
+            max-width: 375px;
             aspect-ratio: 1 / 1;
             margin: 0 auto;
         }
@@ -88,7 +93,7 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 20;
-            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
             transform-origin: 50% 15%;
             transition: transform 0.08s ease-out;
         }
@@ -103,12 +108,12 @@
             left: 50%;
             transform: translate(-50%, -50%);
             z-index: 15;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 0 6px #ffffff;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 0 5px #F5E9C8;
             transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .spin-btn-center:hover:not(:disabled) {
             transform: translate(-50%, -50%) scale(1.08);
-            box-shadow: 0 12px 25px rgba(234, 88, 12, 0.45), 0 0 0 7px #ffffff;
+            box-shadow: 0 12px 28px rgba(245, 158, 11, 0.5), 0 0 0 6px #FBBF24;
         }
         .spin-btn-center:active:not(:disabled) {
             transform: translate(-50%, -50%) scale(0.95);
@@ -128,43 +133,46 @@
             padding: 1rem 0;
         }
 
-        /* Capa oscura sutil sobre las imágenes para mantener legibilidad total */
+        /* Capa oscura y desenfoque sutil para que las fotos no compitan con la tarjeta */
         .bg-marquee-overlay {
             position: fixed;
             inset: 0;
             z-index: 1;
             pointer-events: none;
-            background: radial-gradient(circle at center, rgba(24, 24, 27, 0.32) 0%, rgba(9, 9, 11, 0.65) 100%);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            background: radial-gradient(circle at center, rgba(14, 14, 17, 0.72) 0%, rgba(7, 7, 9, 0.91) 100%);
         }
 
         .bg-marquee-track {
             display: flex;
             width: max-content;
             gap: 1.25rem;
-            animation: marqueeRightToLeft 42s linear infinite;
+            animation: marqueeRightToLeft 52s linear infinite;
             will-change: transform;
         }
 
         .bg-marquee-track.track-slow {
-            animation-duration: 54s;
+            animation-duration: 66s;
         }
 
         .bg-marquee-item {
-            width: 185px;
-            height: 185px;
+            width: 170px;
+            height: 170px;
             border-radius: 1.5rem;
             overflow: hidden;
             flex-shrink: 0;
-            opacity: 0.62;
-            border: 1px solid rgba(245, 233, 200, 0.25);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-            background: rgba(39, 39, 42, 0.35);
+            opacity: 0.34;
+            filter: blur(2px) saturate(1.05);
+            border: 1px solid rgba(245, 233, 200, 0.14);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            background: rgba(24, 24, 27, 0.4);
         }
 
         @media (min-width: 640px) {
             .bg-marquee-item {
-                width: 230px;
-                height: 230px;
+                width: 225px;
+                height: 225px;
             }
         }
 
@@ -195,233 +203,259 @@
             z-index: 60;
         }
 
-        /* Scrollbar personalizada para historial y modal */
+        /* Scrollbar personalizada */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #18181b;
             border-radius: 999px;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #3f3f46;
             border-radius: 999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: #52525b;
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased flex flex-col justify-between min-h-screen p-3 sm:p-6">
+<body class="text-[#F5E9C8] antialiased flex flex-col justify-between min-h-screen p-3 sm:py-3 sm:px-6">
 
-    <!-- Carrusel de Fondo Animado (Derecha a Izquierda con imagen1fondo..imagen8fondo.png) -->
+    <!-- Carrusel de Fondo Animado (Derecha a Izquierda con imagen1fondo..imagen8fondo.PNG) -->
     <div id="bgMarqueeWrapper" class="bg-marquee-wrapper" aria-hidden="true"></div>
     <div class="bg-marquee-overlay" aria-hidden="true"></div>
 
     <!-- Canvas para celebración de Confeti -->
     <canvas id="confettiCanvas"></canvas>
 
-    <!-- Barra Superior con Logo de DON BURGA -->
-    <header class="w-full max-w-4xl mx-auto flex items-center justify-between py-2 px-1 z-10">
+    <!-- Barra Superior con Identidad Unificada DONBURGA -->
+    <header class="w-full max-w-5xl mx-auto flex items-center justify-between py-1 px-1 z-10">
         <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-[#18181b] overflow-hidden flex items-center justify-center logo-glow shrink-0">
-                <img src="logo.jpg" alt="Logo DON BURGA" class="w-full h-full object-cover"
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#141416] overflow-hidden flex items-center justify-center logo-glow shrink-0">
+                <img src="logo.jpg" alt="DONBURGA" class="w-full h-full object-cover"
                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                <span class="hidden font-display font-black text-xs text-[#F5E9C8] tracking-tight text-center leading-none px-1">DON<br>BURGA</span>
+                <span class="hidden font-display font-black text-[10px] text-[#F5E9C8] tracking-tight text-center leading-tight px-1">DONBURGA</span>
             </div>
             <div>
-                <h1 id="headerBusinessName" class="font-display font-extrabold text-lg sm:text-xl text-[#F5E9C8] leading-tight tracking-tight">
+                <h1 id="headerBusinessName" class="font-display font-black text-lg sm:text-xl text-[#F5E9C8] leading-none tracking-tight uppercase">
                     DONBURGA
                 </h1>
-                <p class="text-xs text-amber-300/80 font-medium">Tu opinión tiene premio</p>
+                <p class="text-[11px] sm:text-xs text-amber-300/85 font-medium mt-0.5">Tu opinión tiene premio</p>
             </div>
         </div>
 
         <div class="flex items-center gap-2">
             <!-- Botón de Silencio / Audio -->
-            <button id="muteToggleBtn" onclick="toggleAudio()" title="Activar/Silenciar sonido" class="p-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-[#F5E9C8] hover:text-amber-400 shadow-sm border border-zinc-700 transition-all active:scale-95">
-                <svg id="iconSoundOn" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <button id="muteToggleBtn" onclick="toggleAudio()" title="Sonido" aria-label="Activar o silenciar sonido"
+                class="p-2 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 text-[#F5E9C8]/90 hover:text-amber-300 border border-zinc-800 transition-all active:scale-95">
+                <svg id="iconSoundOn" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                     <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
                 </svg>
-                <svg id="iconSoundOff" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg id="iconSoundOff" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                     <line x1="23" y1="9" x2="17" y2="15"></line>
                     <line x1="17" y1="9" x2="23" y2="15"></line>
                 </svg>
             </button>
 
-            <!-- Botón Engranaje (Configuración / Admin) -->
-            <button onclick="openAdminModal()" title="Panel de Administración" class="p-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-[#F5E9C8] hover:text-amber-400 shadow-sm border border-zinc-700 transition-all active:scale-95">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <!-- Acceso discreto para personal del local -->
+            <button onclick="openAdminModal()" title="Acceso del local" aria-label="Acceso del local"
+                class="p-2 rounded-xl bg-zinc-900/45 hover:bg-zinc-800/80 text-zinc-500 hover:text-zinc-300 border border-zinc-800/60 transition-all active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
             </button>
         </div>
     </header>
 
-    <!-- Contenedor Principal Centrado -->
-    <main class="w-full max-w-xl mx-auto my-auto py-4 z-10">
+    <!-- Contenedor Principal Centrado y Proporcionado -->
+    <main class="w-full max-w-4xl mx-auto my-auto py-1.5 sm:py-2 z-10">
         
-        <!-- Indicador de Pasos -->
-        <div class="flex items-center justify-center gap-3 mb-5">
-            <div id="stepBadge1" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-zinc-950 shadow-sm transition-all">
-                <span class="w-4 h-4 rounded-full bg-zinc-950 text-amber-400 flex items-center justify-center text-[10px]">1</span>
-                Califica
+        <!-- Indicador de Pasos Sincronizado -->
+        <div class="flex items-center justify-center gap-3 mb-3">
+            <div id="stepBadge1" class="flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-amber-400 text-zinc-950 shadow-md shadow-amber-500/20 transition-all">
+                <span class="w-4 h-4 rounded-full bg-zinc-950 text-amber-300 flex items-center justify-center text-[10px] font-black">1</span>
+                Calificá
             </div>
-            <div class="w-8 h-0.5 bg-zinc-700 rounded-full" id="stepConnector"></div>
-            <div id="stepBadge2" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-zinc-800/90 text-zinc-400 border border-zinc-700/80 transition-all">
-                <span class="w-4 h-4 rounded-full bg-zinc-700 text-zinc-300 flex items-center justify-center text-[10px]" id="stepNum2">2</span>
-                Gira y Gana
+            <div class="w-10 h-0.5 bg-zinc-700 rounded-full transition-all" id="stepConnector"></div>
+            <div id="stepBadge2" class="flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-zinc-900/90 text-zinc-400 border border-zinc-700/80 transition-all">
+                <span class="w-4 h-4 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center text-[10px] font-bold" id="stepNum2">2</span>
+                Girá y Ganá
             </div>
         </div>
 
         <!-- ========================================== -->
-        <!-- PASO 1: RESEÑA EN GOOGLE MAPS Y CONFIRMACIÓN -->
+        <!-- PASO 1: TARJETA OSCURA GOURMET (2 COLUMNAS EN PC) -->
         <!-- ========================================== -->
-        <section id="step1Section" class="glass-card rounded-3xl p-6 sm:p-9 animate-pop-in">
-            <div class="text-center mb-6">
-                <!-- Emblema Oficial DON BURGA -->
-                <div class="w-28 h-24 sm:w-32 sm:h-28 mx-auto mb-3.5 rounded-2xl bg-[#18181b] overflow-hidden flex items-center justify-center logo-glow border-2 border-[#F5E9C8]/40">
-                    <img src="logo.jpg" alt="DON BURGA Company" class="w-full h-full object-contain"
-                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                    <div class="hidden text-center px-2">
-                        <span class="block font-display font-black text-base text-[#F5E9C8] tracking-wide">DON BURGA</span>
-                        <span class="block text-[9px] tracking-[0.2em] text-amber-300 uppercase mt-0.5">COMPANY</span>
+        <section id="step1Section" class="dark-gourmet-card rounded-3xl p-4 sm:p-6 animate-pop-in relative overflow-hidden">
+            <!-- Detalle superior dorado sutil -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-amber-400/80 to-transparent"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+                
+                <!-- COLUMNA IZQUIERDA: Marca, Premios en Juego y Botón Google Maps -->
+                <div class="lg:col-span-5 flex flex-col justify-between text-center lg:text-left space-y-3.5">
+                    <div class="flex flex-col sm:flex-row lg:flex-col items-center lg:items-start gap-3">
+                        <!-- Emblema Oficial DONBURGA -->
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#141416] overflow-hidden flex items-center justify-center logo-glow shrink-0">
+                            <img src="logo.jpg" alt="DONBURGA" class="w-full h-full object-contain"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <span class="hidden font-display font-black text-xs text-[#F5E9C8] tracking-tight">DONBURGA</span>
+                        </div>
+
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[10px] font-bold uppercase tracking-wider mb-1">
+                                Paso 1 · Google Maps
+                            </span>
+                            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-[#F5E9C8] leading-tight">
+                                ¡Calificá a <span id="reviewTargetBusinessName" class="text-amber-400">DONBURGA</span> y girá!
+                            </h2>
+                            <p class="text-zinc-400 text-xs sm:text-[13px] mt-1 leading-relaxed">
+                                Dejanos tu reseña en Google Maps y desbloqueá un giro gratis en nuestra ruleta de premios.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Franja Motivacional de Premios Disponibles (Teaser) -->
+                    <div class="dark-subpanel rounded-2xl p-3">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300/90 mb-2 flex items-center justify-center lg:justify-start gap-1.5">
+                            <span>🎁</span> Premios que podés ganar hoy:
+                        </p>
+                        <div id="prizeTeaserStrip" class="flex flex-wrap justify-center lg:justify-start gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-800/90 border border-zinc-700/80 text-[11px] font-medium text-[#F5E9C8]">🍟 Papas Fritas</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-800/90 border border-zinc-700/80 text-[11px] font-medium text-[#F5E9C8]">🧀 Extra Cheddar</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-800/90 border border-zinc-700/80 text-[11px] font-medium text-[#F5E9C8]">🥤 Bebida Gratis</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-800/90 border border-zinc-700/80 text-[11px] font-medium text-amber-300">🍔 2x1 / Descuentos</span>
+                        </div>
+                    </div>
+
+                    <!-- Acción Principal: Abrir Google Maps -->
+                    <div class="space-y-1.5">
+                        <button type="button" id="openGoogleMapsBtn" onclick="openGoogleMapsReview()"
+                            class="w-full py-3 px-4 rounded-xl font-display font-extrabold text-xs sm:text-sm text-zinc-950 bg-gradient-to-r from-[#F5E9C8] via-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 shadow-lg shadow-amber-500/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-red-600 fill-red-600 shrink-0" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                            <span>Abrir Google Maps y calificar</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 opacity-80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </button>
+                        <p id="mapsStatusHint" class="text-[11px] text-zinc-400 text-center lg:text-left">
+                            1) Tocá el botón dorado para dejar tus estrellas y comentario.
+                        </p>
                     </div>
                 </div>
 
-                <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2">
-                    Paso 1 · Reseña en Google Maps
-                </span>
-                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-2">
-                    ¡Califícanos en Google Maps y gira!
-                </h2>
-                <p class="text-slate-500 text-sm sm:text-base max-w-md mx-auto">
-                    Déjanos tus estrellas y comentario directamente en Google Maps para desbloquear tu giro en la ruleta de premios.
-                </p>
-            </div>
+                <!-- COLUMNA DERECHA: Borrador Rápido, Nombre, Confirmación y Avanzar -->
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-3">
+                    
+                    <!-- Borrador Opcional para Copiar y Pegar -->
+                    <div class="dark-subpanel rounded-2xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="draftCommentInput" class="text-[11px] font-bold text-[#F5E9C8] uppercase tracking-wider">
+                                Borrador de reseña <span class="text-zinc-500 font-normal lowercase">(opcional)</span>
+                            </label>
+                            <button type="button" id="copyDraftBtn" onclick="copyDraftComment()"
+                                class="shrink-0 whitespace-nowrap px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[#F5E9C8] border border-zinc-700 text-xs font-bold transition-all active:scale-95 flex items-center gap-1.5">
+                                <svg id="copyDraftIconDefault" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <svg id="copyDraftIconDone" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 hidden text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span id="copyDraftBtnText">Copiar texto</span>
+                            </button>
+                        </div>
 
-            <!-- Tarjeta Acción Principal: Abrir Google Maps -->
-            <div class="bg-gradient-to-br from-zinc-900 to-zinc-800 rounded-2xl p-5 mb-5 border border-amber-400/30 text-center shadow-lg">
-                <p class="text-xs font-semibold text-amber-300/90 uppercase tracking-wider mb-1">
-                    Reseña oficial para
-                </p>
-                <p id="reviewTargetBusinessName" class="font-display font-extrabold text-xl text-[#F5E9C8] mb-3.5">
-                    DONBURGA
-                </p>
+                        <!-- Etiquetas rápidas que construyen el borrador -->
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="appendQuickDraft('¡Excelentes burgers y súper atención en DONBURGA!')"
+                                class="text-[11px] px-2.5 py-1 rounded-full bg-zinc-800/90 hover:bg-amber-400/20 text-zinc-300 hover:text-amber-200 border border-zinc-700/80 hover:border-amber-400/40 transition-colors active:scale-95">
+                                🍔 Excelentes burgers
+                            </button>
+                            <button type="button" onclick="appendQuickDraft('Muy buena calidad, papas crocantes y rápida entrega.')"
+                                class="text-[11px] px-2.5 py-1 rounded-full bg-zinc-800/90 hover:bg-amber-400/20 text-zinc-300 hover:text-amber-200 border border-zinc-700/80 hover:border-amber-400/40 transition-colors active:scale-95">
+                                🍟 Muy buena calidad
+                            </button>
+                            <button type="button" onclick="appendQuickDraft('★ 5 estrellas, ¡súper recomendable!')"
+                                class="text-[11px] px-2.5 py-1 rounded-full bg-zinc-800/90 hover:bg-amber-400/20 text-zinc-300 hover:text-amber-200 border border-zinc-700/80 hover:border-amber-400/40 transition-colors active:scale-95">
+                                ★ 5 estrellas
+                            </button>
+                        </div>
 
-                <button type="button" id="openGoogleMapsBtn" onclick="openGoogleMapsReview()"
-                    class="w-full py-3.5 px-5 rounded-xl font-display font-bold text-sm sm:text-base text-zinc-950 bg-gradient-to-r from-[#F5E9C8] via-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 shadow-md shadow-amber-500/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-600 fill-red-600" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
-                    <span>Dejar calificación y comentario en Google Maps</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                        <polyline points="15 3 21 3 21 9"></polyline>
-                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                </button>
+                        <textarea id="draftCommentInput" rows="2" maxlength="250"
+                            placeholder="Podés escribir tu comentario o tocar las etiquetas de arriba para armarlo y copiarlo..."
+                            class="w-full px-3 py-2 rounded-xl border border-zinc-700/90 bg-zinc-900/90 text-[#F5E9C8] placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400/70 text-xs sm:text-sm resize-none"></textarea>
 
-                <p id="mapsStatusHint" class="text-xs text-zinc-300 mt-2.5">
-                    Primero abre Google Maps para dejar tu reseña y luego confirma abajo.
-                </p>
-            </div>
+                        <input type="text" id="customerName" maxlength="40" placeholder="Tu nombre (opcional, para registrar tu cupón)"
+                            class="w-full px-3 py-2 rounded-xl border border-zinc-700/90 bg-zinc-900/90 text-[#F5E9C8] placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400/70 text-xs sm:text-sm">
+                    </div>
 
-            <!-- Borrador Opcional para Copiar y Pegar en Google Maps -->
-            <div class="bg-slate-50/90 rounded-2xl p-4 mb-5 border border-slate-200/70 space-y-3">
-                <div class="flex items-center justify-between">
-                    <label for="draftCommentInput" class="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                        Borrador de comentario <span class="text-slate-400 font-normal lowercase">(opcional · copiar y pegar en Maps)</span>
+                    <!-- Casilla de Confirmación Sincronizada -->
+                    <label id="confirmReviewLabel" for="confirmReviewCheckbox"
+                        class="flex items-start gap-3 p-3 rounded-2xl bg-zinc-900/75 border border-zinc-800 opacity-65 cursor-not-allowed transition-all">
+                        <input type="checkbox" id="confirmReviewCheckbox" disabled onchange="toggleReviewConfirmation(this.checked)"
+                            class="mt-0.5 w-5 h-5 rounded accent-emerald-500 cursor-not-allowed shrink-0">
+                        <span id="confirmReviewText" class="text-xs sm:text-[13px] font-medium text-zinc-400 leading-snug">
+                            2) Primero abrí Google Maps a la izquierda; después marcá esta casilla para habilitar el botón de abajo.
+                        </span>
                     </label>
-                    <button type="button" onclick="copyDraftComment()"
-                        class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[#F5E9C8] text-xs font-bold transition-colors flex items-center gap-1">
-                        <span>Copiar texto</span>
+
+                    <!-- Botón Avanzar al Paso 2 (Gira y Ganá) -->
+                    <button id="submitFeedbackBtn" onclick="goToWheelStep()" disabled
+                        class="w-full py-3.5 px-6 rounded-2xl font-display font-extrabold text-sm sm:text-base text-zinc-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 disabled:from-zinc-800 disabled:to-zinc-800 disabled:text-zinc-500 disabled:border disabled:border-zinc-700/80 disabled:cursor-not-allowed shadow-lg shadow-emerald-500/20 disabled:shadow-none transition-all transform active:scale-[0.98] flex items-center justify-center gap-2">
+                        <span>Continuar a Paso 2 · Girá y Ganá</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
                     </button>
                 </div>
 
-                <!-- Sugerencias rápidas -->
-                <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="setQuickDraft('¡Excelentes hamburguesas y súper atención en DONBURGA! 100% recomendable.')"
-                        class="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200 transition-colors">
-                        🍔 Excelentes burgers
-                    </button>
-                    <button type="button" onclick="setQuickDraft('Muy buena calidad, papas crocantes y rápida atención. ¡Volveremos!')"
-                        class="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200 transition-colors">
-                        🍟 Muy buena calidad
-                    </button>
-                    <button type="button" onclick="setQuickDraft('¡Las mejores hamburguesas de la zona! Muy conforme con todo.')"
-                        class="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200 transition-colors">
-                        ⭐ 5 estrellas
-                    </button>
-                </div>
-
-                <textarea id="draftCommentInput" rows="2" maxlength="250"
-                    placeholder="Puedes escribir aquí tu comentario, tocar 'Copiar texto' y pegarlo en Google Maps..."
-                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 text-xs sm:text-sm resize-none"></textarea>
-
-                <input type="text" id="customerName" maxlength="40" placeholder="Tu nombre (opcional, para el registro)"
-                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 text-xs sm:text-sm">
             </div>
-
-            <!-- Confirmación Clara de Reseña Realizada (bloqueada hasta abrir Google Maps) -->
-            <div class="mb-6">
-                <label id="confirmReviewLabel" for="confirmReviewCheckbox" class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-100 border border-slate-200 opacity-65 cursor-not-allowed transition-colors">
-                    <input type="checkbox" id="confirmReviewCheckbox" disabled onchange="toggleReviewConfirmation(this.checked)"
-                        class="mt-0.5 w-5 h-5 rounded accent-emerald-600 cursor-not-allowed shrink-0">
-                    <span id="confirmReviewText" class="text-xs sm:text-sm font-semibold text-slate-600 leading-snug">
-                        Primero toca el botón de arriba para abrir Google Maps y dejar tu reseña.
-                    </span>
-                </label>
-            </div>
-
-            <!-- Botón Desbloquear Ruleta -->
-            <button id="submitFeedbackBtn" onclick="goToWheelStep()" disabled
-                class="w-full py-4 px-6 rounded-2xl font-display font-bold text-base sm:text-lg text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 disabled:from-slate-300 disabled:to-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed shadow-lg shadow-emerald-500/25 disabled:shadow-none transition-all transform active:scale-[0.98] flex items-center justify-center gap-2">
-                <span>Desbloquear ruleta de premios</span>
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14"></path>
-                    <path d="m12 5 7 7-7 7"></path>
-                </svg>
-            </button>
         </section>
 
         <!-- ========================================== -->
-        <!-- PANTALLA DE BLOQUEO ANTI-TRAMPAS (24 HS)   -->
+        <!-- PANTALLA DE ESPERA ENTRE GIROS             -->
         <!-- ========================================== -->
-        <section id="cooldownSection" class="glass-card rounded-3xl p-6 sm:p-9 hidden text-center animate-pop-in">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <section id="cooldownSection" class="dark-gourmet-card rounded-3xl p-6 sm:p-8 max-w-lg mx-auto hidden text-center animate-pop-in">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-400 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
             </div>
-            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
                 Participación Registrada
             </span>
-            <h2 class="font-display font-extrabold text-2xl text-slate-900 mb-2">
+            <h2 class="font-display font-extrabold text-2xl text-[#F5E9C8] mb-2">
                 ¡Ya giraste la ruleta recién!
             </h2>
-            <p class="text-slate-500 text-sm mb-5 max-w-md mx-auto">
-                Por favor aguarda unos segundos antes de volver a girar la ruleta. Podrás volver a participar en:
+            <p class="text-zinc-400 text-sm mb-5 max-w-md mx-auto">
+                Aguardá unos segundos antes de volver a participar. Podrás girar nuevamente en:
             </p>
-            <div class="bg-zinc-900 text-[#F5E9C8] rounded-2xl p-4 mb-5 border border-amber-400/30">
+            <div class="bg-zinc-950/90 text-[#F5E9C8] rounded-2xl p-4 mb-5 border border-amber-400/30">
                 <span id="cooldownRemainingText" class="font-display font-black text-2xl tracking-wider text-amber-400">
-                    15s
+                    15 segundos
                 </span>
                 <p id="lastSavedCouponHint" class="text-xs text-zinc-400 mt-1"></p>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
-                <button type="button" id="viewLastCouponBtn" onclick="reopenLastCouponModal()" class="hidden px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-display font-bold text-xs sm:text-sm transition-colors">
-                    Ver mi cupón de hoy
+                <button type="button" id="viewLastCouponBtn" onclick="reopenLastCouponModal()" class="hidden px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-display font-bold text-xs sm:text-sm transition-colors">
+                    Ver mi cupón ganado
                 </button>
-                <button type="button" onclick="promptStaffUnlockCooldown()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs sm:text-sm transition-colors">
-                    Desbloquear para nuevo cliente (Personal)
+                <button type="button" onclick="promptStaffUnlockCooldown()" class="px-4 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700 font-semibold text-xs sm:text-sm transition-colors">
+                    Desbloquear ahora (Personal)
                 </button>
             </div>
         </section>
@@ -429,27 +463,29 @@
         <!-- ========================================== -->
         <!-- PASO 2: RULETA DE PREMIOS                  -->
         <!-- ========================================== -->
-        <section id="step2Section" class="glass-card rounded-3xl p-6 sm:p-8 hidden">
-            <div class="text-center mb-5">
-                <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-1.5">
-                    ¡Gracias por tu opinión!
+        <section id="step2Section" class="dark-gourmet-card rounded-3xl p-5 sm:p-7 max-w-xl mx-auto hidden relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-emerald-400/80 to-transparent"></div>
+
+            <div class="text-center mb-4">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-1.5">
+                    ¡Gracias por tu reseña en DONBURGA!
                 </span>
-                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
-                    ¡Gira la Ruleta de Premios!
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#F5E9C8]">
+                    ¡Girá la Ruleta de Premios!
                 </h2>
-                <p class="text-slate-500 text-sm mt-1">
-                    Presiona el botón central y descubre tu beneficio
+                <p class="text-zinc-400 text-xs sm:text-sm mt-1">
+                    Tocá el botón central y descubrí tu beneficio al instante
                 </p>
             </div>
 
             <!-- Contenedor de la Ruleta Canvas -->
-            <div class="wheel-container my-4">
+            <div class="wheel-container my-3">
                 <!-- Puntero / Marcador superior -->
                 <div id="wheelPointer" class="wheel-pointer">
                     <svg width="42" height="48" viewBox="0 0 42 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M21 46L4 16C4 7.16344 11.6112 0 21 0C30.3888 0 38 7.16344 38 16L21 46Z" fill="#1E293B"/>
-                        <path d="M21 41L7.5 16.5C7.5 9.59644 13.5442 4 21 4C28.4558 4 34.5 9.59644 34.5 16.5L21 41Z" fill="#F43F5E"/>
-                        <circle cx="21" cy="15" r="5.5" fill="white"/>
+                        <path d="M21 46L4 16C4 7.16344 11.6112 0 21 0C30.3888 0 38 7.16344 38 16L21 46Z" fill="#F5E9C8"/>
+                        <path d="M21 41L7.5 16.5C7.5 9.59644 13.5442 4 21 4C28.4558 4 34.5 9.59644 34.5 16.5L21 41Z" fill="#EF4444"/>
+                        <circle cx="21" cy="15" r="5.5" fill="#18181B"/>
                     </svg>
                 </div>
 
@@ -458,16 +494,16 @@
 
                 <!-- Botón Central para Girar -->
                 <button id="spinButton" onclick="spinWheel()"
-                    class="spin-btn-center w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-slate-800 to-slate-950 text-white font-display font-black text-xs sm:text-sm tracking-wider uppercase flex flex-col items-center justify-center leading-tight cursor-pointer">
-                    <span class="text-orange-400 text-[10px] sm:text-xs font-bold mb-0.5">¡Toca!</span>
+                    class="spin-btn-center w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-zinc-800 to-zinc-950 text-[#F5E9C8] font-display font-black text-xs sm:text-sm tracking-wider uppercase flex flex-col items-center justify-center leading-tight cursor-pointer">
+                    <span class="text-amber-400 text-[10px] sm:text-xs font-bold mb-0.5">¡Tocá!</span>
                     <span>GIRAR</span>
                     <span>RULETA</span>
                 </button>
             </div>
 
-            <div class="text-center mt-4">
-                <p id="spinStatusText" class="text-xs font-medium text-slate-400">
-                    ¡Mucha suerte! Tienes 1 tiro disponible
+            <div class="text-center mt-3">
+                <p id="spinStatusText" class="text-xs font-medium text-zinc-400">
+                    ¡Mucha suerte! Tenés 1 giro disponible
                 </p>
             </div>
         </section>
@@ -475,8 +511,8 @@
     </main>
 
     <!-- Pie de página discreto -->
-    <footer class="w-full max-w-4xl mx-auto text-center py-2 text-xs text-zinc-400 z-10">
-        Desarrollado para impulsar la experiencia de tus clientes · <span class="text-[#F5E9C8]/80 font-medium">DON BURGA</span>
+    <footer class="w-full max-w-5xl mx-auto text-center py-1 text-[11px] text-zinc-500 z-10">
+        Experiencia oficial para clientes · <span class="text-[#F5E9C8]/80 font-semibold">DONBURGA</span>
     </footer>
 
     <!-- ========================================== -->
@@ -774,6 +810,7 @@
         let liveClockInterval = null;
         let cooldownInterval = null;
         let mapsUnlockTimer = null;
+        let copyBtnResetTimer = null;
 
         function loadSettings() {
             try {
@@ -823,109 +860,19 @@
             }
             return [];
         }
-
-        function saveHistoryToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(appHistory));
-            } catch (e) {
-                console.warn('No se pudo guardar el historial:', e);
-            }
-        }
-
-        // ==========================================
-        // 2. SISTEMA DE SONIDO SINTETIZADO (WEB AUDIO)
-        // ==========================================
-        function ensureAudioContext() {
-            if (!audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (AudioContextClass) {
-                    audioCtx = new AudioContextClass();
-                }
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
-        function toggleAudio() {
-            audioMuted = !audioMuted;
-            document.getElementById('iconSoundOn').classList.toggle('hidden', audioMuted);
-            document.getElementById('iconSoundOff').classList.toggle('hidden', !audioMuted);
-            showToast(audioMuted ? 'Sonido silenciado' : 'Sonido activado');
-        }
-
-        function playTickSound() {
-            if (audioMuted) return;
-            try {
-                ensureAudioContext();
-                if (!audioCtx) return;
-
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(620, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.045);
-
-                gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
-
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.05);
-            } catch (e) {}
-        }
-
-        function playWinFanfare() {
-            if (audioMuted) return;
-            try {
-                ensureAudioContext();
-                if (!audioCtx) return;
-
-                const notes = [523.25, 659.25, 783.99, 1046.50];
-                notes.forEach((freq, idx) => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    const startTime = audioCtx.currentTime + idx * 0.11;
-
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, startTime);
-
-                    gain.gain.setValueAtTime(0.001, startTime);
-                    gain.gain.linearRampToValueAtTime(0.22, startTime + 0.03);
-                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
-
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-
-                    osc.start(startTime);
-                    osc.stop(startTime + 0.38);
-                });
-            } catch (e) {}
-        }
-
-        // ==========================================
-        // 3. PASO 1: RESEÑA EN GOOGLE MAPS
-        // ==========================================
-        function sanitizeGoogleMapsUrl(url) {
-            if (!url || typeof url !== 'string') return null;
-            const trimmed = url.trim();
-            try {
-                const parsed = new URL(trimmed);
-                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-                    return parsed.href;
-                }
-            } catch (e) {
-                return null;
-            }
-            return null;
-        }
-
-        function setQuickDraft(text) {
+        function appendQuickDraft(snippet) {
             const input = document.getElementById('draftCommentInput');
-            input.value = text;
-            currentSession.draftComment = text;
+            const current = input.value.trim();
+
+            if (!current) {
+                input.value = snippet;
+            } else if (!current.includes(snippet)) {
+                const separator = /[.!?]$/.test(current) ? ' ' : '. ';
+                const combined = `${current}${separator}${snippet}`;
+                input.value = combined.slice(0, 250);
+            }
+
+            currentSession.draftComment = input.value.trim();
             copyDraftComment();
         }
 
@@ -933,8 +880,98 @@
             const input = document.getElementById('draftCommentInput');
             const text = input.value.trim();
             if (!text) {
-                showToast('Escribe o elige una sugerencia primero');
+                showToast('Escribí o elegí una sugerencia primero');
                 input.focus();
+                return;
+            }
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                triggerCopyButtonFeedback();
+                showToast('¡Texto copiado! Pegalo en Google Maps');
+            } catch (e) {
+                showToast('Seleccioná el texto y copialo manualmente');
+            }
+        }
+
+        function triggerCopyButtonFeedback() {
+            const btn = document.getElementById('copyDraftBtn');
+            const textEl = document.getElementById('copyDraftBtnText');
+            const iconDefault = document.getElementById('copyDraftIconDefault');
+            const iconDone = document.getElementById('copyDraftIconDone');
+            if (!btn || !textEl) return;
+
+            clearTimeout(copyBtnResetTimer);
+            btn.classList.remove('bg-zinc-800', 'hover:bg-zinc-700', 'text-[#F5E9C8]', 'border-zinc-700');
+            btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-500');
+            textEl.textContent = '¡Copiado!';
+            if (iconDefault) iconDefault.classList.add('hidden');
+            if (iconDone) iconDone.classList.remove('hidden');
+
+            copyBtnResetTimer = setTimeout(() => {
+                btn.classList.add('bg-zinc-800', 'hover:bg-zinc-700', 'text-[#F5E9C8]', 'border-zinc-700');
+                btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-500');
+                textEl.textContent = 'Copiar texto';
+                if (iconDefault) iconDefault.classList.remove('hidden');
+                if (iconDone) iconDone.classList.add('hidden');
+            }, 2200);
+        }
+
+        function openGoogleMapsReview() {
+            ensureAudioContext();
+            const targetUrl = sanitizeGoogleMapsUrl(appSettings.googleMapsUrl) || DEFAULT_SETTINGS.googleMapsUrl;
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+
+            currentSession.openedMaps = true;
+            currentSession.mapsOpenedAt = Date.now();
+
+            const hint = document.getElementById('mapsStatusHint');
+            const checkbox = document.getElementById('confirmReviewCheckbox');
+            const label = document.getElementById('confirmReviewLabel');
+            const textEl = document.getElementById('confirmReviewText');
+
+            let secondsLeft = 6;
+            clearInterval(mapsUnlockTimer);
+
+            hint.innerHTML = `<span class="text-amber-300 font-semibold">✓ Google Maps abierto.</span> Habilitando confirmación en ${secondsLeft}s...`;
+            textEl.textContent = `Esperá ${secondsLeft} segundos mientras publicás tu reseña en Google Maps...`;
+
+            mapsUnlockTimer = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft > 0) {
+                    hint.innerHTML = `<span class="text-amber-300 font-semibold">✓ Google Maps abierto.</span> Habilitando confirmación en ${secondsLeft}s...`;
+                    textEl.textContent = `Esperá ${secondsLeft} segundos mientras publicás tu reseña en Google Maps...`;
+                } else {
+                    clearInterval(mapsUnlockTimer);
+                    checkbox.disabled = false;
+                    checkbox.classList.remove('cursor-not-allowed');
+                    checkbox.classList.add('cursor-pointer');
+
+                    label.classList.remove('opacity-65', 'cursor-not-allowed', 'bg-zinc-900/75', 'border-zinc-800');
+                    label.classList.add('cursor-pointer', 'bg-emerald-950/50', 'border-emerald-500/50', 'hover:bg-emerald-900/40');
+
+                    textEl.classList.remove('text-zinc-400');
+                    textEl.classList.add('text-[#F5E9C8]');
+                    textEl.textContent = `2) Ya publiqué mi calificación y comentario en Google Maps para ${appSettings.businessName}.`;
+                    hint.innerHTML = '<span class="text-emerald-400 font-semibold">✓ ¡Listo!</span> Marcá la casilla de la derecha y tocá “Continuar a Paso 2”.';
+                }
+            }, 1000);
+        }
+
+        function toggleReviewConfirmation(isChecked) {
+            if (!currentSession.openedMaps) {
+                document.getElementById('confirmReviewCheckbox').checked = false;
+                showToast('Primero tenés que abrir Google Maps');
+                return;
+            }
+            currentSession.confirmedReview = isChecked;
+            document.getElementById('submitFeedbackBtn').disabled = !isChecked;
+        }
+
+        function goToWheelStep() {
+            if (!currentSession.openedMaps || !currentSession.confirmedReview) {
+                showToast('Abrí Google Maps y marcá la casilla de confirmación');
                 return;
             }
             input.select();
@@ -1494,29 +1531,29 @@
             checkbox.classList.add('cursor-not-allowed');
             checkbox.classList.remove('cursor-pointer');
 
-            label.classList.add('opacity-65', 'cursor-not-allowed', 'bg-slate-100', 'border-slate-200');
-            label.classList.remove('cursor-pointer', 'bg-emerald-50/80', 'border-emerald-200', 'hover:bg-emerald-100/70');
+            label.classList.add('opacity-65', 'cursor-not-allowed', 'bg-zinc-900/75', 'border-zinc-800');
+            label.classList.remove('cursor-pointer', 'bg-emerald-950/50', 'border-emerald-500/50', 'hover:bg-emerald-900/40');
 
-            textEl.classList.add('text-slate-600');
-            textEl.classList.remove('text-slate-800');
-            textEl.textContent = 'Primero toca el botón de arriba para abrir Google Maps y dejar tu reseña.';
+            textEl.classList.add('text-zinc-400');
+            textEl.classList.remove('text-[#F5E9C8]');
+            textEl.textContent = '2) Primero abrí Google Maps a la izquierda; después marcá esta casilla para habilitar el botón de abajo.';
 
-            document.getElementById('mapsStatusHint').textContent = 'Primero abre Google Maps para dejar tu reseña y luego confirma abajo.';
+            document.getElementById('mapsStatusHint').textContent = '1) Tocá el botón dorado para dejar tus estrellas y comentario.';
             document.getElementById('submitFeedbackBtn').disabled = true;
 
             const spinBtn = document.getElementById('spinButton');
             spinBtn.disabled = false;
             spinBtn.classList.remove('opacity-75', 'cursor-not-allowed');
-            document.getElementById('spinStatusText').textContent = '¡Mucha suerte! Tienes 1 tiro disponible';
+            document.getElementById('spinStatusText').textContent = '¡Mucha suerte! Tenés 1 giro disponible';
 
             document.getElementById('cooldownSection').classList.add('hidden');
             document.getElementById('step2Section').classList.add('hidden');
             document.getElementById('step1Section').classList.remove('hidden');
 
-            document.getElementById('stepBadge1').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-zinc-950 shadow-sm transition-all';
-            document.getElementById('stepConnector').className = 'w-8 h-0.5 bg-zinc-700 rounded-full transition-all';
-            document.getElementById('stepBadge2').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-zinc-800/90 text-zinc-400 border border-zinc-700/80 transition-all';
-            document.getElementById('stepNum2').className = 'w-4 h-4 rounded-full bg-zinc-700 text-zinc-300 flex items-center justify-center text-[10px]';
+            document.getElementById('stepBadge1').className = 'flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-amber-400 text-zinc-950 shadow-md shadow-amber-500/20 transition-all';
+            document.getElementById('stepConnector').className = 'w-10 h-0.5 bg-zinc-700 rounded-full transition-all';
+            document.getElementById('stepBadge2').className = 'flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-zinc-900/90 text-zinc-400 border border-zinc-700/80 transition-all';
+            document.getElementById('stepNum2').className = 'w-4 h-4 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center text-[10px] font-bold';
         }
 
         // ==========================================
@@ -1845,6 +1882,17 @@
             const targetNameEl = document.getElementById('reviewTargetBusinessName');
             if (targetNameEl) {
                 targetNameEl.textContent = appSettings.businessName;
+            }
+            const teaserEl = document.getElementById('prizeTeaserStrip');
+            if (teaserEl && Array.isArray(appSettings.prizes)) {
+                const winPrizes = appSettings.prizes.filter(p => p.isWin !== false).slice(0, 4);
+                if (winPrizes.length > 0) {
+                    teaserEl.innerHTML = winPrizes.map((p, idx) => `
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-800/90 border border-zinc-700/80 text-[11px] font-medium ${idx === winPrizes.length - 1 ? 'text-amber-300' : 'text-[#F5E9C8]'}">
+                            ${escapeHtml(p.label)}
+                        </span>
+                    `).join('');
+                }
             }
             if (!document.getElementById('step2Section').classList.contains('hidden')) {
                 resizeWheelCanvas();
