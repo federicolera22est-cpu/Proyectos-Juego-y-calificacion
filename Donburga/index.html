@@ -404,14 +404,14 @@
                 Participación Registrada
             </span>
             <h2 class="font-display font-extrabold text-2xl text-slate-900 mb-2">
-                ¡Ya giraste la ruleta hoy!
+                ¡Ya giraste la ruleta recién!
             </h2>
             <p class="text-slate-500 text-sm mb-5 max-w-md mx-auto">
-                Para cuidar el juego limpio, permitimos <strong>1 giro cada 24 horas</strong> por dispositivo. Podrás volver a participar en:
+                Por favor aguarda unos segundos antes de volver a girar la ruleta. Podrás volver a participar en:
             </p>
             <div class="bg-zinc-900 text-[#F5E9C8] rounded-2xl p-4 mb-5 border border-amber-400/30">
                 <span id="cooldownRemainingText" class="font-display font-black text-2xl tracking-wider text-amber-400">
-                    23h 59m
+                    15s
                 </span>
                 <p id="lastSavedCouponHint" class="text-xs text-zinc-400 mt-1"></p>
             </div>
@@ -733,7 +733,8 @@
         const STORAGE_KEY_SETTINGS = 'qr_review_wheel_settings_v2';
         const STORAGE_KEY_HISTORY  = 'qr_review_wheel_history_v1';
         const STORAGE_KEY_COOLDOWN = 'donburga_last_spin_v1';
-        const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 horas entre giros por dispositivo
+        const COOLDOWN_SECONDS = 15; // Cambia este número por los segundos de espera que desees
+        const COOLDOWN_MS = COOLDOWN_SECONDS * 1000;
         const DEFAULT_ADMIN_PIN = '09121018';
 
         const DEFAULT_SETTINGS = {
@@ -1074,11 +1075,9 @@
                     return;
                 }
                 const diff = COOLDOWN_MS - (Date.now() - currentRec.timestamp);
-                const hrs = Math.floor(diff / (1000 * 60 * 60));
-                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+                const totalSecs = Math.ceil(diff / 1000);
                 document.getElementById('cooldownRemainingText').textContent =
-                    `${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+                    `${totalSecs} segundo${totalSecs === 1 ? '' : 's'}`;
             };
 
             updateTimer();
