@@ -730,7 +730,7 @@
         // ==========================================
         // 1. CONFIGURACIÓN POR DEFECTO Y ESTADO
         // ==========================================
-        const STORAGE_KEY_SETTINGS = 'qr_review_wheel_settings_v2';
+        const STORAGE_KEY_SETTINGS = 'qr_review_wheel_settings_v3';
         const STORAGE_KEY_HISTORY  = 'qr_review_wheel_history_v1';
         const STORAGE_KEY_COOLDOWN = 'donburga_last_spin_v1';
         const COOLDOWN_SECONDS = 15; // Cambia este número por los segundos de espera que desees
@@ -739,7 +739,7 @@
 
         const DEFAULT_SETTINGS = {
             businessName: 'DONBURGA',
-            googleMapsUrl: 'https://www.google.com/maps/place/DONBURGA/@-34.6020874,-58.6594173,17z/data=!4m18!1m9!3m8!1s0x95bcbfea3a4c3c51:0x42334c2135a44c3!2sDONBURGA!8m2!3d-34.6020874!4d-58.6594173!9m1!1b1!16s%2Fg%2F11k52p8q2x!3m7!1s0x95bcbfea3a4c3c51:0x42334c2135a44c3!8m2!3d-34.6020874!4d-58.6594173!9m1!1b1!16s%2Fg%2F11k52p8q2x?entry=ttu',
+            googleMapsUrl: 'https://www.google.com/maps/place/DONBURGA/@-34.5788181,-58.6567162,16z/data=!4m17!1m8!3m7!1s0x95bcbf0013e472a9:0x981e3a3c803cd150!2sDONBURGA!8m2!3d-34.5788181!4d-58.6567162!10e9!16s%2Fg%2F11nc972kgq!3m7!1s0x95bcbf0013e472a9:0x981e3a3c803cd150!8m2!3d-34.5788181!4d-58.6567162!9m1!1b1!16s%2Fg%2F11nc972kgq?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
             adminPin: DEFAULT_ADMIN_PIN,
             prizes: [
                 { label: 'Extra Cheddar Gratis', color: '#F59E0B', isWin: true,  weight: 30 },
@@ -977,11 +977,11 @@
                     checkbox.classList.remove('cursor-not-allowed');
                     checkbox.classList.add('cursor-pointer');
 
-                    label.classList.remove('opacity-60', 'cursor-not-allowed', 'bg-zinc-900/70', 'border-zinc-800');
-                    label.classList.add('cursor-pointer', 'bg-emerald-500/15', 'border-emerald-400/40', 'hover:bg-emerald-500/20');
+                    label.classList.remove('opacity-65', 'cursor-not-allowed', 'bg-slate-100', 'border-slate-200');
+                    label.classList.add('cursor-pointer', 'bg-emerald-50/80', 'border-emerald-200', 'hover:bg-emerald-100/70');
 
-                    textEl.classList.remove('text-zinc-400');
-                    textEl.classList.add('text-emerald-200');
+                    textEl.classList.remove('text-slate-600');
+                    textEl.classList.add('text-slate-800');
                     textEl.textContent = `Ya publiqué mi calificación y comentario en Google Maps para ${appSettings.businessName}.`;
                     hint.innerHTML = '<span class="text-emerald-400 font-semibold">✓ Listo:</span> Marcá la casilla de abajo para girar la ruleta.';
                 }
