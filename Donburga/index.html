@@ -71,55 +71,6 @@
         .logo-glow {
             box-shadow: 0 10px 28px -6px rgba(245, 158, 11, 0.35), 0 0 0 2px rgba(245, 233, 200, 0.25);
         }
-                    },
-                    animation: {
-                        'bounce-slow': 'bounce 2.5s infinite',
-                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'pop-in': 'popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
-                    },
-                    keyframes: {
-                        popIn: {
-                            '0%': { opacity: '0', transform: 'scale(0.85) translateY(15px)' },
-                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Estilos personalizados complementarios */
-        body {
-            background: radial-gradient(circle at top left, #fff7ed 0%, #ffedd5 45%, #fed7aa 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-            user-select: none;
-        }
-
-        /* Efecto cristal (Glassmorphism) */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 20px 40px -15px rgba(234, 88, 12, 0.15), 0 0 1px 1px rgba(255, 255, 255, 0.6) inset;
-        }
-
-        /* Animación de estrellas */
-        .star-btn {
-            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease;
-        }
-        .star-btn:hover {
-            transform: scale(1.22) rotate(-4deg);
-        }
-        .star-btn:active {
-            transform: scale(0.95);
-        }
-        .star-active {
-            color: #f59e0b; /* Amber 500 */
-            filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.45));
-        }
 
         /* Contenedor de ruleta responsivo */
         .wheel-container {
@@ -303,7 +254,7 @@
                 </button>
 
                 <p id="mapsStatusHint" class="text-xs text-zinc-300 mt-2.5">
-                    Se abrirá en una pestaña nueva. Al volver, confirma tu reseña abajo.
+                    Primero abre Google Maps para dejar tu reseña y luego confirma abajo.
                 </p>
             </div>
 
@@ -314,48 +265,42 @@
                         Borrador de comentario <span class="text-slate-400 font-normal lowercase">(opcional · copiar y pegar en Maps)</span>
                     </label>
                     <button type="button" onclick="copyDraftComment()"
-                        class="px-2.5 py-1 rounded-lg bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-700 border border-slate-200 text-xs font-bold flex items-center gap-1 transition-colors active:scale-95">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                        </svg>
-                        <span>Copiar</span>
+                        class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-[#F5E9C8] text-xs font-bold transition-colors flex items-center gap-1">
+                        <span>Copiar texto</span>
+                    </button>
+                </div>
+
+                <!-- Sugerencias rápidas -->
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="setQuickDraft('¡Excelentes hamburguesas y súper atención en DONBURGA! 100% recomendable.')"
+                        class="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200 transition-colors">
+                        🍔 Excelentes burgers
+                    </button>
+                    <button type="button" onclick="setQuickDraft('Muy buena calidad, papas crocantes y rápida atención. ¡Volveremos!')"
+                        class="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200 transition-colors">
+                        🍟 Muy buena calidad
+                    </button>
+                    <button type="button" onclick="setQuickDraft('¡Las mejores hamburguesas de la zona! Muy conforme con todo.')"
+                        class="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200 transition-colors">
+                        ⭐ 5 estrellas
                     </button>
                 </div>
 
                 <textarea id="draftCommentInput" rows="2" maxlength="250"
-                    placeholder="Escribe aquí tu comentario si quieres copiarlo y pegarlo en Google Maps..."
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/40 focus:border-orange-500 transition-all text-sm resize-none"></textarea>
+                    placeholder="Puedes escribir aquí tu comentario, tocar 'Copiar texto' y pegarlo en Google Maps..."
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 text-xs sm:text-sm resize-none"></textarea>
 
-                <!-- Sugerencias rápidas de 1 toque -->
-                <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="setQuickDraft('¡Las mejores hamburguesas y papas! Excelente atención.')"
-                        class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200/80 transition-colors">
-                        + "¡Las mejores hamburguesas y papas!"
-                    </button>
-                    <button type="button" onclick="setQuickDraft('Muy buena calidad, abundante y servicio súper rápido. ¡Recomendado!')"
-                        class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-700 border border-slate-200/80 transition-colors">
-                        + "Muy buena calidad y servicio rápido"
-                    </button>
-                </div>
+                <input type="text" id="customerName" maxlength="40" placeholder="Tu nombre (opcional, para el registro)"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 text-xs sm:text-sm">
             </div>
 
-            <!-- Nombre opcional para registro interno de participación -->
-            <div class="mb-5">
-                <label for="customerName" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
-                    Tu Nombre <span class="text-slate-400 font-normal lowercase">(opcional, para el registro de premio)</span>
-                </label>
-                <input type="text" id="customerName" placeholder="Ej. Sofía Martínez" maxlength="50"
-                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/40 focus:border-orange-500 transition-all text-sm">
-            </div>
-
-            <!-- Confirmación Clara de Reseña Realizada -->
+            <!-- Confirmación Clara de Reseña Realizada (bloqueada hasta abrir Google Maps) -->
             <div class="mb-6">
-                <label for="confirmReviewCheckbox" class="flex items-start gap-3 p-3.5 rounded-2xl bg-emerald-50/70 hover:bg-emerald-50 border border-emerald-200/80 cursor-pointer transition-colors">
-                    <input type="checkbox" id="confirmReviewCheckbox" onchange="toggleReviewConfirmation(this.checked)"
-                        class="mt-0.5 w-5 h-5 rounded accent-emerald-600 cursor-pointer shrink-0">
-                    <span class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">
-                        Confirmo que ya dejé mi calificación en estrellas y comentario en Google Maps.
+                <label id="confirmReviewLabel" for="confirmReviewCheckbox" class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-100 border border-slate-200 opacity-65 cursor-not-allowed transition-colors">
+                    <input type="checkbox" id="confirmReviewCheckbox" disabled onchange="toggleReviewConfirmation(this.checked)"
+                        class="mt-0.5 w-5 h-5 rounded accent-emerald-600 cursor-not-allowed shrink-0">
+                    <span id="confirmReviewText" class="text-xs sm:text-sm font-semibold text-slate-600 leading-snug">
+                        Primero toca el botón de arriba para abrir Google Maps y dejar tu reseña.
                     </span>
                 </label>
             </div>
@@ -369,6 +314,42 @@
                     <path d="m12 5 7 7-7 7"></path>
                 </svg>
             </button>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PANTALLA DE BLOQUEO ANTI-TRAMPAS (24 HS)   -->
+        <!-- ========================================== -->
+        <section id="cooldownSection" class="glass-card rounded-3xl p-6 sm:p-9 hidden text-center animate-pop-in">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2">
+                Participación Registrada
+            </span>
+            <h2 class="font-display font-extrabold text-2xl text-slate-900 mb-2">
+                ¡Ya giraste la ruleta hoy!
+            </h2>
+            <p class="text-slate-500 text-sm mb-5 max-w-md mx-auto">
+                Para cuidar el juego limpio, permitimos <strong>1 giro cada 24 horas</strong> por dispositivo. Podrás volver a participar en:
+            </p>
+            <div class="bg-zinc-900 text-[#F5E9C8] rounded-2xl p-4 mb-5 border border-amber-400/30">
+                <span id="cooldownRemainingText" class="font-display font-black text-2xl tracking-wider text-amber-400">
+                    23h 59m
+                </span>
+                <p id="lastSavedCouponHint" class="text-xs text-zinc-400 mt-1"></p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                <button type="button" id="viewLastCouponBtn" onclick="reopenLastCouponModal()" class="hidden px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-display font-bold text-xs sm:text-sm transition-colors">
+                    Ver mi cupón de hoy
+                </button>
+                <button type="button" onclick="promptStaffUnlockCooldown()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs sm:text-sm transition-colors">
+                    Desbloquear para nuevo cliente (Personal)
+                </button>
+            </div>
         </section>
 
         <!-- ========================================== -->
@@ -420,20 +401,18 @@
     </main>
 
     <!-- Pie de página discreto -->
-    <footer class="w-full max-w-4xl mx-auto text-center py-2 text-xs text-zinc-400/80 z-10">
-        DON BURGA COMPANY · Sistema Interactivo de Satisfacción &amp; Recompensas
+    <footer class="w-full max-w-4xl mx-auto text-center py-2 text-xs text-zinc-400 z-10">
+        Desarrollado para impulsar la experiencia de tus clientes · <span class="text-[#F5E9C8]/80 font-medium">DON BURGA</span>
     </footer>
 
     <!-- ========================================== -->
-    <!-- MODAL FESTIVO DE PREMIO GANADO             -->
+    <!-- MODAL DE PREMIO GANADO                     -->
     <!-- ========================================== -->
-    <div id="prizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-orange-100 animate-pop-in relative overflow-hidden">
-            <!-- Decoración superior -->
-            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500"></div>
+    <div id="prizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-100 animate-pop-in relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#F5E9C8] via-amber-400 to-red-600"></div>
 
-            <div id="prizeIconContainer" class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-amber-100 text-amber-500 flex items-center justify-center shadow-inner">
-                <!-- Trofeo / Regalo SVG -->
+            <div id="prizeModalIcon" class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-amber-100 text-amber-600 flex items-center justify-center shadow-inner">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-11 h-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 12 20 22 4 22 4 12"></polyline>
                     <rect x="2" y="7" width="20" height="5"></rect>
@@ -446,37 +425,77 @@
             <p id="prizeModalSubtitle" class="text-xs font-bold uppercase tracking-widest text-orange-600 mb-1">
                 ¡Felicidades! Has ganado
             </p>
-            <h3 id="prizeWonTitle" class="font-display font-black text-3xl sm:text-4xl text-slate-900 mb-3 leading-tight">
-                15% OFF
+            <h3 id="prizeWonTitle" class="font-display font-black text-2xl sm:text-3xl text-slate-900 mb-2 leading-tight">
+                Papas Fritas Gratis
             </h3>
             <p id="prizeModalInstruction" class="text-slate-500 text-sm mb-5">
-                Muestra este cupón en caja antes de pagar para hacer válido tu beneficio.
+                Muestra este cupón EN VIVO en caja antes de pagar. No se aceptan capturas.
             </p>
 
-            <!-- Caja del Código Único -->
-            <div id="couponCodeBox" class="bg-slate-50 border-2 border-dashed border-orange-300 rounded-2xl p-4 mb-6">
+            <!-- Caja del Código Único Anti-Capturas -->
+            <div id="couponCodeBox" class="bg-slate-50 border-2 border-dashed border-orange-300 rounded-2xl p-4 mb-5">
                 <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-                    Código de Canje Único
+                    Código de Canje Verificable
                 </span>
                 <div class="flex items-center justify-center gap-2">
                     <span id="uniquePrizeCode" class="font-display font-extrabold text-2xl tracking-widest text-slate-800 select-all">
-                        PREMIO-8492
+                        DB-8492-A
                     </span>
                 </div>
-                <span id="prizeTimestamp" class="block text-[11px] text-slate-400 mt-1">
+                <span id="prizeTimestamp" class="block text-xs font-semibold text-slate-600 mt-1.5">
                     Válido hoy
                 </span>
+                <!-- Reloj en vivo para evitar capturas de pantalla estáticas -->
+                <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100/80 text-emerald-800 text-[11px] font-mono font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span>EN VIVO: <span id="liveCouponClock">--:--:--</span></span>
+                </div>
             </div>
 
-            <!-- Botón Reiniciar Flujo -->
+            <!-- Estado / Validación de Canje en Caja -->
+            <div id="redeemActionContainer" class="mb-3">
+                <button type="button" id="redeemCouponBtn" onclick="confirmCouponRedemption()"
+                    class="w-full py-3.5 px-6 rounded-2xl font-display font-bold text-sm sm:text-base text-zinc-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-md transition-all active:scale-[0.98]">
+                    Validar Canje en Caja (Marcar como Usado)
+                </button>
+            </div>
+
+            <!-- Botón Cerrar / Siguiente Cliente (requiere PIN si hay cooldown activo) -->
             <button onclick="resetForNextCustomer()"
-                class="w-full py-3.5 px-6 rounded-2xl font-display font-bold text-base text-white bg-slate-900 hover:bg-slate-800 shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                    <path d="M3 3v5h5"></path>
-                </svg>
-                <span>Finalizar / Nuevo Cliente</span>
+                class="w-full py-3 px-6 rounded-2xl font-display font-bold text-xs sm:text-sm text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                <span>Cerrar Pantalla</span>
             </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE PIN DE SEGURIDAD (8 DÍGITOS)      -->
+    <!-- ========================================== -->
+    <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-200 animate-pop-in">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-zinc-900 text-amber-400 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <h3 id="pinModalTitle" class="font-display font-extrabold text-xl text-slate-900 mb-1">
+                Acceso Restringido
+            </h3>
+            <p id="pinModalDesc" class="text-xs text-slate-500 mb-4">
+                Ingresa el PIN de administrador de 8 dígitos para continuar.
+            </p>
+            <input type="password" id="adminPinInput" inputmode="numeric" maxlength="8" placeholder="••••••••"
+                onkeydown="if(event.key==='Enter') submitPinVerification()"
+                class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-amber-500 focus:outline-none text-center font-mono text-xl tracking-[0.35em] text-slate-900 mb-4">
+            <div class="flex gap-2">
+                <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">
+                    Cancelar
+                </button>
+                <button type="button" onclick="submitPinVerification()" class="flex-1 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-amber-400 font-bold text-sm">
+                    Ingresar
+                </button>
+            </div>
         </div>
     </div>
 
@@ -564,44 +583,55 @@
                         <label for="adminBusinessInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                             Nombre del Negocio / Local
                         </label>
-                        <input type="text" id="adminBusinessInput" placeholder="Ej. Café Central"
+                        <input type="text" id="adminBusinessInput" placeholder="Ej. DONBURGA"
                             class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm font-medium">
                     </div>
 
-                    <!-- URL Directa de Reseñas de Google Maps -->
+                    <!-- Enlace de Google Maps para Reseñas -->
                     <div>
                         <label for="adminGoogleMapsUrlInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                            Enlace Directo de Reseñas en Google Maps (URL)
+                            Enlace de Google Maps (Reseñas)
                         </label>
-                        <input type="url" id="adminGoogleMapsUrlInput" placeholder="https://search.google.com/local/writereview?placeid=TU_PLACE_ID"
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm font-medium">
-                        <p class="text-[11px] text-slate-500 mt-1">
-                            Usa tu enlace directo de reseñas de Google Maps (o enlace <code class="bg-slate-100 px-1 rounded">https://...</code> con tu Place ID) para que se abra en una nueva pestaña.
-                        </p>
+                        <input type="url" id="adminGoogleMapsUrlInput" placeholder="https://www.google.com/maps/place/..."
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500 text-xs sm:text-sm font-medium">
                     </div>
 
-                    <!-- Editor de Segmentos de la Ruleta -->
+                    <!-- Editor de Segmentos de la Ruleta con Probabilidades -->
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                                Premios de la Ruleta (Mín. 2, Máx. 12)
+                                Premios y Probabilidades (Peso)
                             </label>
-                            <button onclick="addNewPrizeRow()" class="px-3 py-1 rounded-lg bg-orange-100 hover:bg-orange-200 text-orange-700 text-xs font-bold transition-colors">
-                                + Agregar Premio
+                            <button type="button" onclick="addNewPrizeRow()" class="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1">
+                                <span>+ Agregar opción</span>
                             </button>
                         </div>
-
-                        <div id="prizesEditorList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                        <p class="text-[11px] text-slate-500 mb-2">
+                            A mayor <strong>Peso</strong>, más seguido saldrá ese premio (ej: Peso 30 sale 3 veces más que Peso 10).
+                        </p>
+                        <div id="prizesEditorList" class="space-y-2">
                             <!-- Filas dinámicas de premios -->
                         </div>
                     </div>
 
+                    <!-- Cambiar PIN de Administrador (8 dígitos) -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <label for="adminNewPinInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                            PIN de Seguridad (8 dígitos)
+                        </label>
+                        <p class="text-[11px] text-slate-500 mb-2">
+                            Protege el acceso a este panel y el desbloqueo manual de nuevos giros.
+                        </p>
+                        <input type="text" id="adminNewPinInput" inputmode="numeric" maxlength="8" placeholder="09121018"
+                            class="w-44 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 font-mono font-bold text-center tracking-widest text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    </div>
+
                     <!-- Botones Guardar / Restaurar -->
-                    <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-3">
-                        <button onclick="restoreDefaultSettings()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 transition-colors">
+                    <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" onclick="restoreDefaultSettings()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors">
                             Restaurar por defecto
                         </button>
-                        <button onclick="saveAdminSettings()" class="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold shadow-md shadow-orange-500/20 transition-all active:scale-95">
+                        <button type="button" onclick="saveAdminSettings()" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-md transition-all">
                             Guardar Cambios
                         </button>
                     </div>
@@ -611,9 +641,12 @@
         </div>
     </div>
 
-    <!-- Notificación Toast Flotante (Reemplaza cualquier alert) -->
-    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
-        <span id="toastMessage">Mensaje</span>
+    <!-- Notificación Toast Flotante (Reemplaza a alert()) -->
+    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+        <div class="bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 border border-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toastMessage">Mensaje</span>
+        </div>
     </div>
 
     <!-- ========================================== -->
@@ -621,119 +654,113 @@
     <!-- ========================================== -->
     <script>
         // ==========================================
-        // 1. ESTADO Y CONFIGURACIÓN POR DEFECTO
+        // 1. CONFIGURACIÓN POR DEFECTO Y ESTADO
         // ==========================================
-        const STORAGE_KEYS = {
-            SETTINGS: 'califica_gana_settings_donburga_v1',
-            HISTORY: 'califica_gana_history_v2'
-        };
-
-        const DEFAULT_GOOGLE_MAPS_URL = 'https://www.google.com/maps/place/DONBURGA/@-34.5785044,-58.6571558,18.25z/data=!4m6!3m5!1s0x95bcbf0013e472a9:0x981e3a3c803cd150!8m2!3d-34.5788181!4d-58.6567162!16s%2Fg%2F11nc972kgq?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D';
+        const STORAGE_KEY_SETTINGS = 'qr_review_wheel_settings_v2';
+        const STORAGE_KEY_HISTORY  = 'qr_review_wheel_history_v1';
+        const STORAGE_KEY_COOLDOWN = 'donburga_last_spin_v1';
+        const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 horas entre giros por dispositivo
+        const DEFAULT_ADMIN_PIN = '09121018';
 
         const DEFAULT_SETTINGS = {
             businessName: 'DONBURGA',
-            googleMapsUrl: DEFAULT_GOOGLE_MAPS_URL,
+            googleMapsUrl: 'https://www.google.com/maps/place/DONBURGA/@-34.6020874,-58.6594173,17z/data=!4m18!1m9!3m8!1s0x95bcbfea3a4c3c51:0x42334c2135a44c3!2sDONBURGA!8m2!3d-34.6020874!4d-58.6594173!9m1!1b1!16s%2Fg%2F11k52p8q2x!3m7!1s0x95bcbfea3a4c3c51:0x42334c2135a44c3!8m2!3d-34.6020874!4d-58.6594173!9m1!1b1!16s%2Fg%2F11k52p8q2x?entry=ttu',
+            adminPin: DEFAULT_ADMIN_PIN,
             prizes: [
-                { label: '10% OFF en tu compra', color: '#DC2626', isWin: true },
-                { label: 'Papas Fritas Gratis', color: '#D97706', isWin: true },
-                { label: '15% OFF en tu compra', color: '#E11D48', isWin: true },
-                { label: 'Bebida Gratis', color: '#059669', isWin: true },
-                { label: 'Extra Cheddar Gratis', color: '#EA580C', isWin: true },
-                { label: '2x1 en Burger Clásica', color: '#2563EB', isWin: true },
-                { label: '20% OFF Próxima Visita', color: '#7C3AED', isWin: true },
-                { label: '¡Casi! Sigue participando', color: '#475569', isWin: false }
+                { label: 'Extra Cheddar Gratis', color: '#F59E0B', isWin: true,  weight: 30 },
+                { label: '10% OFF en tu compra', color: '#EF4444', isWin: true,  weight: 25 },
+                { label: 'Papas Fritas Chicas',  color: '#D97706', isWin: true,  weight: 18 },
+                { label: 'Bebida 500ml Gratis',  color: '#10B981', isWin: true,  weight: 12 },
+                { label: 'Sigue Participando',   color: '#52525B', isWin: false, weight: 8  },
+                { label: '20% OFF Próxima Visita', color: '#3B82F6', isWin: true, weight: 4  },
+                { label: 'Dip Salsa Especial',   color: '#EC4899', isWin: true,  weight: 2  },
+                { label: '2x1 Burger Clásica',   color: '#8B5CF6', isWin: true,  weight: 1  }
             ]
         };
 
         let appSettings = loadSettings();
-        let appHistory = loadHistory();
+        let appHistory  = loadHistory();
+        let audioMuted  = false;
+        let audioCtx    = null;
 
-        // Estado de la sesión actual del cliente
         let currentSession = {
             openedMaps: false,
+            mapsOpenedAt: 0,
             confirmedReview: false,
             name: '',
             draftComment: '',
-            recordId: null
+            hasSpun: false
         };
 
-        // Estado de la ruleta
-        let currentAngle = 0; // En radianes
+        let wheelRotation = 0;
         let isSpinning = false;
-        let audioMuted = false;
-        let audioCtx = null;
+        let lastTickIndex = -1;
+        let pendingPinAction = null;
+        let liveClockInterval = null;
+        let cooldownInterval = null;
+        let mapsUnlockTimer = null;
 
-        // ==========================================
-        // 2. GESTIÓN DE ALMACENAMIENTO (LOCALSTORAGE)
-        // ==========================================
         function loadSettings() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
+                const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
                     if (parsed && Array.isArray(parsed.prizes) && parsed.prizes.length >= 2) {
+                        const safeUrl = sanitizeGoogleMapsUrl(parsed.googleMapsUrl) || DEFAULT_SETTINGS.googleMapsUrl;
+                        const safePin = /^\d{8}$/.test(String(parsed.adminPin || '')) ? String(parsed.adminPin) : DEFAULT_ADMIN_PIN;
+                        const safePrizes = parsed.prizes.map(p => ({
+                            label: String(p.label || 'Premio'),
+                            color: String(p.color || '#F59E0B'),
+                            isWin: p.isWin !== false,
+                            weight: Math.max(1, Number(p.weight) || 10)
+                        }));
                         return {
                             businessName: parsed.businessName || DEFAULT_SETTINGS.businessName,
-                            googleMapsUrl: sanitizeGoogleMapsUrl(parsed.googleMapsUrl) || DEFAULT_SETTINGS.googleMapsUrl,
-                            prizes: parsed.prizes
+                            googleMapsUrl: safeUrl,
+                            adminPin: safePin,
+                            prizes: safePrizes
                         };
                     }
                 }
             } catch (e) {
-                console.error('Error leyendo configuración:', e);
+                console.warn('Error cargando configuración:', e);
             }
             return JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
         }
 
-        function sanitizeGoogleMapsUrl(rawUrl) {
-            if (!rawUrl || typeof rawUrl !== 'string') return '';
-            const trimmed = rawUrl.trim();
-            if (!trimmed) return '';
-            const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-            try {
-                const parsedUrl = new URL(withProtocol);
-                if (parsedUrl.protocol === 'https:' || parsedUrl.protocol === 'http:') {
-                    return parsedUrl.toString();
-                }
-            } catch (e) {
-                return '';
-            }
-            return '';
-        }
-
         function saveSettingsToStorage() {
             try {
-                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
+                localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings));
             } catch (e) {
-                console.error('Error guardando configuración:', e);
+                console.warn('No se pudo guardar la configuración:', e);
             }
         }
 
         function loadHistory() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEYS.HISTORY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
+                const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed)) return parsed;
                 }
             } catch (e) {
-                console.error('Error leyendo historial:', e);
+                console.warn('Error cargando historial:', e);
             }
             return [];
         }
 
         function saveHistoryToStorage() {
             try {
-                localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(appHistory));
+                localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(appHistory));
             } catch (e) {
-                console.error('Error guardando historial:', e);
+                console.warn('No se pudo guardar el historial:', e);
             }
         }
 
         // ==========================================
-        // 3. AUDIO SINTÉTICO (WEB AUDIO API)
+        // 2. SISTEMA DE SONIDO SINTETIZADO (WEB AUDIO)
         // ==========================================
-        function initAudioContext() {
+        function ensureAudioContext() {
             if (!audioCtx) {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                 if (AudioContextClass) {
@@ -753,76 +780,85 @@
         }
 
         function playTickSound() {
-            if (audioMuted || !audioCtx) return;
+            if (audioMuted) return;
             try {
+                ensureAudioContext();
+                if (!audioCtx) return;
+
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(620, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.045);
+                osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.045);
 
-                gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
 
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
+
                 osc.start();
                 osc.stop(audioCtx.currentTime + 0.05);
             } catch (e) {}
         }
 
-        function playWinSound(isWin) {
-            if (audioMuted || !audioCtx) return;
+        function playWinFanfare() {
+            if (audioMuted) return;
             try {
-                const notes = isWin ? [523.25, 659.25, 783.99, 1046.5] : [392.0, 349.23];
+                ensureAudioContext();
+                if (!audioCtx) return;
+
+                const notes = [523.25, 659.25, 783.99, 1046.50];
                 notes.forEach((freq, idx) => {
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
-                    osc.type = isWin ? 'sine' : 'triangle';
-                    const start = audioCtx.currentTime + idx * 0.11;
-                    osc.frequency.setValueAtTime(freq, start);
+                    const startTime = audioCtx.currentTime + idx * 0.11;
 
-                    gain.gain.setValueAtTime(0.18, start);
-                    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, startTime);
+
+                    gain.gain.setValueAtTime(0.001, startTime);
+                    gain.gain.linearRampToValueAtTime(0.22, startTime + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
 
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
-                    osc.start(start);
-                    osc.stop(start + 0.36);
+
+                    osc.start(startTime);
+                    osc.stop(startTime + 0.38);
                 });
             } catch (e) {}
         }
 
         // ==========================================
-        // 4. PASO 1: RESEÑA EN GOOGLE MAPS Y CONFIRMACIÓN
+        // 3. PASO 1: RESEÑA EN GOOGLE MAPS
         // ==========================================
-        function openGoogleMapsReview() {
-            initAudioContext();
-            const targetUrl = sanitizeGoogleMapsUrl(appSettings.googleMapsUrl) || DEFAULT_GOOGLE_MAPS_URL;
-            window.open(targetUrl, '_blank', 'noopener,noreferrer');
-
-            currentSession.openedMaps = true;
-            const hint = document.getElementById('mapsStatusHint');
-            if (hint) {
-                hint.innerHTML = '<span class="text-emerald-600 font-semibold">✓ Enlace abierto.</span> Cuando termines tu reseña en Google Maps, marca la casilla de abajo.';
+        function sanitizeGoogleMapsUrl(url) {
+            if (!url || typeof url !== 'string') return null;
+            const trimmed = url.trim();
+            try {
+                const parsed = new URL(trimmed);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (e) {
+                return null;
             }
-            showToast('Abriendo Google Maps en una pestaña nueva...');
+            return null;
         }
 
         function setQuickDraft(text) {
             const input = document.getElementById('draftCommentInput');
-            if (input) {
-                input.value = text;
-                input.focus();
-            }
+            input.value = text;
+            currentSession.draftComment = text;
+            copyDraftComment();
         }
 
         function copyDraftComment() {
             const input = document.getElementById('draftCommentInput');
-            if (!input) return;
             const text = input.value.trim();
             if (!text) {
-                showToast('Escribe o elige un comentario antes de copiar');
+                showToast('Escribe o elige una sugerencia primero');
                 input.focus();
                 return;
             }
@@ -830,86 +866,218 @@
             input.setSelectionRange(0, 99999);
             try {
                 document.execCommand('copy');
-                showToast('Comentario copiado. ¡Pégalo en Google Maps!');
-            } catch (err) {
-                showToast('No se pudo copiar automáticamente');
+                showToast('Comentario copiado · Pégalo en Google Maps');
+            } catch (e) {
+                showToast('Selecciona el texto y cópialo manualmente');
             }
-            window.getSelection().removeAllRanges();
+        }
+
+        function openGoogleMapsReview() {
+            ensureAudioContext();
+            const targetUrl = sanitizeGoogleMapsUrl(appSettings.googleMapsUrl) || DEFAULT_SETTINGS.googleMapsUrl;
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+
+            currentSession.openedMaps = true;
+            currentSession.mapsOpenedAt = Date.now();
+
+            const hint = document.getElementById('mapsStatusHint');
+            const checkbox = document.getElementById('confirmReviewCheckbox');
+            const label = document.getElementById('confirmReviewLabel');
+            const textEl = document.getElementById('confirmReviewText');
+
+            let secondsLeft = 6;
+            clearInterval(mapsUnlockTimer);
+
+            hint.innerHTML = `<span class="text-amber-300 font-semibold">✓ Google Maps abierto.</span> Validando tiempo de reseña (${secondsLeft}s)...`;
+            textEl.textContent = `Espera ${secondsLeft} segundos mientras completas tu reseña en Google Maps...`;
+
+            mapsUnlockTimer = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft > 0) {
+                    hint.innerHTML = `<span class="text-amber-300 font-semibold">✓ Google Maps abierto.</span> Validando tiempo de reseña (${secondsLeft}s)...`;
+                    textEl.textContent = `Espera ${secondsLeft} segundos mientras completas tu reseña en Google Maps...`;
+                } else {
+                    clearInterval(mapsUnlockTimer);
+                    checkbox.disabled = false;
+                    checkbox.classList.remove('cursor-not-allowed');
+                    checkbox.classList.add('cursor-pointer');
+
+                    label.classList.remove('opacity-65', 'cursor-not-allowed', 'bg-slate-100', 'border-slate-200');
+                    label.classList.add('cursor-pointer', 'bg-emerald-50/80', 'border-emerald-200', 'hover:bg-emerald-100/70');
+
+                    textEl.classList.remove('text-slate-600');
+                    textEl.classList.add('text-slate-800');
+                    textEl.textContent = `Ya publiqué mi calificación y comentario en Google Maps para ${appSettings.businessName}.`;
+                    hint.innerHTML = '<span class="text-emerald-300 font-semibold">✓ Listo:</span> Marca la casilla de abajo para girar la ruleta.';
+                }
+            }, 1000);
         }
 
         function toggleReviewConfirmation(isChecked) {
-            initAudioContext();
-            currentSession.confirmedReview = Boolean(isChecked);
-            const submitBtn = document.getElementById('submitFeedbackBtn');
-            if (submitBtn) {
-                submitBtn.disabled = !currentSession.confirmedReview;
+            if (!currentSession.openedMaps) {
+                document.getElementById('confirmReviewCheckbox').checked = false;
+                showToast('Primero debes abrir Google Maps');
+                return;
             }
+            currentSession.confirmedReview = isChecked;
+            document.getElementById('submitFeedbackBtn').disabled = !isChecked;
         }
 
         function goToWheelStep() {
-            if (!currentSession.confirmedReview) {
-                showToast('Confirma primero que dejaste tu reseña en Google Maps');
+            if (!currentSession.openedMaps || !currentSession.confirmedReview) {
+                showToast('Abre Google Maps y confirma que dejaste tu reseña');
                 return;
             }
 
-            initAudioContext();
-            const nameInput = document.getElementById('customerName');
-            const draftInput = document.getElementById('draftCommentInput');
-            currentSession.name = (nameInput ? nameInput.value.trim() : '') || 'Cliente Anónimo';
-            currentSession.draftComment = draftInput ? draftInput.value.trim() : '';
+            if (isCooldownActive()) {
+                checkAndRenderCooldown();
+                return;
+            }
 
-            // Crear registro en historial
-            const recordId = 'REC-' + Date.now();
-            currentSession.recordId = recordId;
+            ensureAudioContext();
+            currentSession.name = document.getElementById('customerName').value.trim() || 'Cliente';
+            currentSession.draftComment = document.getElementById('draftCommentInput').value.trim();
 
-            const newRecord = {
-                id: recordId,
-                date: new Date().toLocaleString('es-AR', {
-                    day: '2-digit', month: '2-digit', year: 'numeric',
-                    hour: '2-digit', minute: '2-digit'
-                }),
-                name: currentSession.name,
-                source: 'Google Maps',
-                comment: currentSession.draftComment || 'Reseña en Google Maps',
-                prize: 'Pendiente de giro',
-                code: '-'
-            };
-
-            appHistory.unshift(newRecord);
-            saveHistoryToStorage();
-
-            // Cambiar visualmente al Paso 2
             document.getElementById('step1Section').classList.add('hidden');
             const step2 = document.getElementById('step2Section');
             step2.classList.remove('hidden');
             step2.classList.add('animate-pop-in');
 
-            // Actualizar indicadores superiores
-            document.getElementById('stepBadge1').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-zinc-950 shadow-sm transition-all';
-            document.getElementById('stepConnector').className = 'w-8 h-0.5 bg-amber-400 rounded-full';
+            document.getElementById('stepBadge1').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-white shadow-sm transition-all';
+            document.getElementById('stepConnector').className = 'w-8 h-0.5 bg-amber-400 rounded-full transition-all';
             document.getElementById('stepBadge2').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-zinc-950 shadow-sm transition-all';
             document.getElementById('stepNum2').className = 'w-4 h-4 rounded-full bg-zinc-950 text-amber-400 flex items-center justify-center text-[10px]';
 
-            // Ajustar y dibujar la ruleta ahora que el contenedor es visible
             resizeWheelCanvas();
         }
 
         // ==========================================
-        // 5. DIBUJO Y FÍSICA DE LA RULETA (CANVAS)
+        // 4. CONTROL ANTI-TRAMPAS (24 HORAS) Y PIN
+        // ==========================================
+        function getCooldownRecord() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_COOLDOWN);
+                if (!raw) return null;
+                return JSON.parse(raw);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function isCooldownActive() {
+            const rec = getCooldownRecord();
+            if (!rec || !rec.timestamp) return false;
+            return (Date.now() - rec.timestamp) < COOLDOWN_MS;
+        }
+
+        function checkAndRenderCooldown() {
+            clearInterval(cooldownInterval);
+            if (!isCooldownActive()) {
+                document.getElementById('cooldownSection').classList.add('hidden');
+                return false;
+            }
+
+            document.getElementById('step1Section').classList.add('hidden');
+            document.getElementById('step2Section').classList.add('hidden');
+            document.getElementById('cooldownSection').classList.remove('hidden');
+
+            const rec = getCooldownRecord();
+            const viewCouponBtn = document.getElementById('viewLastCouponBtn');
+            const couponHint = document.getElementById('lastSavedCouponHint');
+
+            if (rec && rec.prize && rec.code && rec.code !== 'SIN-PREMIO') {
+                viewCouponBtn.classList.remove('hidden');
+                couponHint.textContent = rec.redeemed
+                    ? `Cupón del día (${rec.code}) ya fue canjeado en caja.`
+                    : `Premio activo de hoy: ${rec.prize} (${rec.code})`;
+            } else {
+                viewCouponBtn.classList.add('hidden');
+                couponHint.textContent = '';
+            }
+
+            const updateTimer = () => {
+                const currentRec = getCooldownRecord();
+                if (!currentRec || (Date.now() - currentRec.timestamp) >= COOLDOWN_MS) {
+                    clearInterval(cooldownInterval);
+                    document.getElementById('cooldownSection').classList.add('hidden');
+                    document.getElementById('step1Section').classList.remove('hidden');
+                    return;
+                }
+                const diff = COOLDOWN_MS - (Date.now() - currentRec.timestamp);
+                const hrs = Math.floor(diff / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('cooldownRemainingText').textContent =
+                    `${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+            };
+
+            updateTimer();
+            cooldownInterval = setInterval(updateTimer, 1000);
+            return true;
+        }
+
+        function requestPinVerification(title, desc, onSuccess) {
+            pendingPinAction = onSuccess;
+            document.getElementById('pinModalTitle').textContent = title;
+            document.getElementById('pinModalDesc').textContent = desc;
+            const input = document.getElementById('adminPinInput');
+            input.value = '';
+            const modal = document.getElementById('pinModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => input.focus(), 60);
+        }
+
+        function closePinModal() {
+            const modal = document.getElementById('pinModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingPinAction = null;
+        }
+
+        function submitPinVerification() {
+            const entered = document.getElementById('adminPinInput').value.trim();
+            const expected = appSettings.adminPin || DEFAULT_ADMIN_PIN;
+            if (entered === expected) {
+                const action = pendingPinAction;
+                closePinModal();
+                if (typeof action === 'function') action();
+            } else {
+                showToast('PIN incorrecto · Acceso denegado');
+                const input = document.getElementById('adminPinInput');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function promptStaffUnlockCooldown() {
+            requestPinVerification(
+                'Desbloquear Nuevo Giro',
+                'Ingresa el PIN de 8 dígitos para habilitar un nuevo cliente en este dispositivo.',
+                () => {
+                    localStorage.removeItem(STORAGE_KEY_COOLDOWN);
+                    clearInterval(cooldownInterval);
+                    performFullCustomerReset();
+                    showToast('Dispositivo desbloqueado para nuevo cliente');
+                }
+            );
+        }
+
+        // ==========================================
+        // 5. DIBUJO Y ANIMACIÓN DE LA RULETA (CANVAS)
         // ==========================================
         function resizeWheelCanvas() {
             const canvas = document.getElementById('wheelCanvas');
             if (!canvas) return;
             const container = canvas.parentElement;
-            if (!container) return;
-
-            const size = container.clientWidth || 360;
+            const size = container.clientWidth || 340;
             const dpr = window.devicePixelRatio || 1;
+
             canvas.width = size * dpr;
             canvas.height = size * dpr;
 
             const ctx = canvas.getContext('2d');
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.scale(dpr, dpr);
             drawWheel(size);
         }
 
@@ -917,129 +1085,156 @@
             const canvas = document.getElementById('wheelCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            const size = logicalSize || (canvas.parentElement ? canvas.parentElement.clientWidth : 360) || 360;
+            const size = logicalSize || canvas.parentElement.clientWidth || 340;
             const center = size / 2;
-            const radius = center - 8;
+            const outerRadius = center - 8;
 
             const prizes = appSettings.prizes;
             const numSegments = prizes.length;
-            const arc = (2 * Math.PI) / numSegments;
+            const arcAngle = (2 * Math.PI) / numSegments;
 
             ctx.clearRect(0, 0, size, size);
 
-            // Borde exterior decorativo
             ctx.save();
             ctx.beginPath();
-            ctx.arc(center, center, radius + 5, 0, 2 * Math.PI);
+            ctx.arc(center, center, outerRadius + 6, 0, 2 * Math.PI);
             ctx.fillStyle = '#1E293B';
             ctx.fill();
-            ctx.restore();
 
-            // Dibujar cada gajo
+            ctx.save();
+            ctx.translate(center, center);
+            ctx.rotate(wheelRotation);
+
             for (let i = 0; i < numSegments; i++) {
-                const angle = currentAngle + i * arc;
-                const prize = prizes[i];
+                const startAngle = i * arcAngle;
+                const endAngle = startAngle + arcAngle;
+                const segment = prizes[i];
 
-                ctx.save();
                 ctx.beginPath();
-                ctx.moveTo(center, center);
-                ctx.arc(center, center, radius, angle, angle + arc);
+                ctx.moveTo(0, 0);
+                ctx.arc(0, 0, outerRadius, startAngle, endAngle);
                 ctx.closePath();
-                ctx.fillStyle = prize.color || '#FF6B6B';
+                ctx.fillStyle = segment.color;
                 ctx.fill();
 
-                ctx.lineWidth = 2;
+                ctx.lineWidth = 2.5;
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
                 ctx.stroke();
 
-                // Texto del premio
-                ctx.translate(center, center);
-                ctx.rotate(angle + arc / 2);
+                ctx.save();
+                ctx.rotate(startAngle + arcAngle / 2);
                 ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
                 ctx.fillStyle = '#FFFFFF';
                 ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
                 ctx.shadowBlur = 4;
+                ctx.shadowOffsetY = 1;
 
-                const fontSize = numSegments > 8 ? Math.max(11, Math.floor(size * 0.034)) : Math.max(12, Math.floor(size * 0.04));
-                ctx.font = `800 ${fontSize}px Outfit, Inter, sans-serif`;
+                const fontSize = Math.max(11, Math.min(15, Math.floor(size / 25)));
+                ctx.font = `800 ${fontSize}px "Outfit", sans-serif`;
 
-                const label = prize.label.length > 18 ? prize.label.slice(0, 17) + '…' : prize.label;
-                ctx.fillText(label, radius - 18, fontSize * 0.35);
+                const textRadius = outerRadius - 22;
+                wrapWheelText(ctx, segment.label, textRadius, 0, outerRadius * 0.52, fontSize + 3);
                 ctx.restore();
             }
 
-            // Pines metálicos en el borde entre segmentos
-            for (let i = 0; i < numSegments; i++) {
-                const pinAngle = currentAngle + i * arc;
-                const pinX = center + Math.cos(pinAngle) * (radius - 6);
-                const pinY = center + Math.sin(pinAngle) * (radius - 6);
+            ctx.restore();
 
-                ctx.save();
+            const numPins = numSegments * 2;
+            const pinAngle = (2 * Math.PI) / numPins;
+            for (let j = 0; j < numPins; j++) {
+                const angle = j * pinAngle + wheelRotation;
+                const px = center + Math.cos(angle) * (outerRadius + 1);
+                const py = center + Math.sin(angle) * (outerRadius + 1);
+
                 ctx.beginPath();
-                ctx.arc(pinX, pinY, 3.5, 0, 2 * Math.PI);
-                ctx.fillStyle = '#F8FAFC';
+                ctx.arc(px, py, 3, 0, 2 * Math.PI);
+                ctx.fillStyle = j % 2 === 0 ? '#FBBF24' : '#FFFFFF';
                 ctx.fill();
-                ctx.lineWidth = 1.5;
-                ctx.strokeStyle = '#334155';
-                ctx.stroke();
-                ctx.restore();
             }
+
+            ctx.restore();
+        }
+
+        function wrapWheelText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            if (words.length <= 1 || ctx.measureText(text).width <= maxWidth) {
+                ctx.fillText(text, x, y);
+                return;
+            }
+
+            const mid = Math.ceil(words.length / 2);
+            const line1 = words.slice(0, mid).join(' ');
+            const line2 = words.slice(mid).join(' ');
+
+            ctx.fillText(line1, x, y - lineHeight / 2);
+            ctx.fillText(line2, x, y + lineHeight / 2);
+        }
+
+        function selectWeightedPrizeIndex(prizes) {
+            const weights = prizes.map(p => Math.max(1, Number(p.weight) || 10));
+            const totalWeight = weights.reduce((acc, w) => acc + w, 0);
+            let random = Math.random() * totalWeight;
+            for (let i = 0; i < weights.length; i++) {
+                if (random < weights[i]) return i;
+                random -= weights[i];
+            }
+            return 0;
         }
 
         function spinWheel() {
-            if (isSpinning) return;
-            initAudioContext();
+            if (isSpinning || currentSession.hasSpun) return;
 
+            if (isCooldownActive()) {
+                checkAndRenderCooldown();
+                return;
+            }
+
+            ensureAudioContext();
             isSpinning = true;
-            const spinBtn = document.getElementById('spinButton');
-            const statusText = document.getElementById('spinStatusText');
-            const pointer = document.getElementById('wheelPointer');
+            currentSession.hasSpun = true;
 
+            const spinBtn = document.getElementById('spinButton');
             spinBtn.disabled = true;
-            spinBtn.classList.add('opacity-70', 'cursor-not-allowed');
-            statusText.textContent = '¡Girando... cruza los dedos!';
+            spinBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            document.getElementById('spinStatusText').textContent = '¡Girando... mucha suerte!';
 
             const prizes = appSettings.prizes;
             const numSegments = prizes.length;
-            const arc = (2 * Math.PI) / numSegments;
+            const arcAngle = (2 * Math.PI) / numSegments;
 
-            // Elegir índice ganador al azar
-            const winningIndex = Math.floor(Math.random() * numSegments);
+            const winningIndex = selectWeightedPrizeIndex(prizes);
+            const pointerAngle = 1.5 * Math.PI;
+            const randomOffsetInSlice = (Math.random() * 0.6 + 0.2) * arcAngle;
+            const targetSliceAngle = winningIndex * arcAngle + randomOffsetInSlice;
 
-            // El puntero está arriba (-Math.PI / 2 o 1.5 * Math.PI)
-            const pointerAngle = (3 * Math.PI) / 2;
-            const randomOffsetWithinSegment = (Math.random() * 0.6 + 0.2) * arc;
-            const targetSegmentAngle = winningIndex * arc + randomOffsetWithinSegment;
+            const currentMod = ((wheelRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            let deltaAngle = pointerAngle - targetSliceAngle - currentMod;
+            if (deltaAngle < 0) deltaAngle += 2 * Math.PI;
 
-            let deltaAngle = (pointerAngle - targetSegmentAngle - (currentAngle % (2 * Math.PI)));
-            while (deltaAngle < 0) deltaAngle += 2 * Math.PI;
+            const extraSpins = (6 + Math.floor(Math.random() * 3)) * 2 * Math.PI;
+            const startRotation = wheelRotation;
+            const totalDelta = extraSpins + deltaAngle;
 
-            const extraSpins = (5 + Math.floor(Math.random() * 3)) * 2 * Math.PI;
-            const totalRotation = extraSpins + deltaAngle;
-
-            const startAngle = currentAngle;
-            const duration = 4600; // ms
+            const duration = 4800;
             const startTime = performance.now();
-            let lastSegmentIndex = -1;
+            const pointerEl = document.getElementById('wheelPointer');
 
             function animateSpin(now) {
                 const elapsed = now - startTime;
                 const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 4);
 
-                // Ease-out quíntuple para desaceleración natural
-                const easeOut = 1 - Math.pow(1 - progress, 5);
-                currentAngle = startAngle + totalRotation * easeOut;
+                wheelRotation = startRotation + totalDelta * easeOut;
 
-                // Detectar paso por cada segmento para sonido tick y rebote del puntero
-                const normalized = ((pointerAngle - currentAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
-                const currentSeg = Math.floor(normalized / arc);
-                if (currentSeg !== lastSegmentIndex) {
-                    lastSegmentIndex = currentSeg;
+                const normalizedRot = ((pointerAngle - wheelRotation) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+                const currentIndex = Math.floor(normalizedRot / arcAngle);
+
+                if (currentIndex !== lastTickIndex) {
+                    lastTickIndex = currentIndex;
                     playTickSound();
-                    if (pointer) {
-                        pointer.classList.add('pointer-tick');
-                        setTimeout(() => pointer.classList.remove('pointer-tick'), 65);
-                    }
+                    pointerEl.classList.add('pointer-tick');
+                    setTimeout(() => pointerEl.classList.remove('pointer-tick'), 65);
                 }
 
                 drawWheel();
@@ -1048,140 +1243,274 @@
                     requestAnimationFrame(animateSpin);
                 } else {
                     isSpinning = false;
-                    handleWheelFinish(prizes[winningIndex]);
+                    handleSpinFinished(prizes[winningIndex]);
                 }
             }
 
             requestAnimationFrame(animateSpin);
         }
 
-        function handleWheelFinish(wonPrize) {
-            const isWin = wonPrize.isWin !== false;
-            const uniqueCode = isWin ? 'PREMIO-' + Math.floor(1000 + Math.random() * 9000) : 'SIN-PREMIO';
+        function generateVerifiableCouponCode(dateObj) {
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const dayChecksum = (dateObj.getDate() + dateObj.getMonth() + 1 + randomNum) % 26;
+            const letter = String.fromCharCode(65 + dayChecksum);
+            return `DB-${randomNum}-${letter}`;
+        }
 
-            // Actualizar el registro del cliente en el historial
-            const recordIndex = appHistory.findIndex(r => r.id === currentSession.recordId);
-            if (recordIndex !== -1) {
-                appHistory[recordIndex].prize = wonPrize.label;
-                appHistory[recordIndex].code = uniqueCode;
-                saveHistoryToStorage();
-            }
+        function handleSpinFinished(wonSegment) {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('es-AR', {
+                day: '2-digit', month: '2-digit', year: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('es-AR', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
+            const fullTimestamp = `${dateStr} · ${timeStr}`;
 
-            // Configurar Modal de Resultado
-            const subtitle = document.getElementById('prizeModalSubtitle');
-            const title = document.getElementById('prizeWonTitle');
-            const instruction = document.getElementById('prizeModalInstruction');
-            const codeBox = document.getElementById('couponCodeBox');
-            const codeEl = document.getElementById('uniquePrizeCode');
-            const timeEl = document.getElementById('prizeTimestamp');
+            const uniqueCode = wonSegment.isWin !== false
+                ? generateVerifiableCouponCode(now)
+                : 'SIN-PREMIO';
 
-            title.textContent = wonPrize.label;
+            const record = {
+                id: Date.now(),
+                name: currentSession.name,
+                source: 'Google Maps',
+                comment: currentSession.draftComment || 'Reseña confirmada en Google Maps',
+                prize: wonSegment.label,
+                code: uniqueCode,
+                date: fullTimestamp,
+                redeemed: false
+            };
 
-            if (isWin) {
-                subtitle.textContent = '¡Felicidades! Has ganado';
-                subtitle.className = 'text-xs font-bold uppercase tracking-widest text-orange-600 mb-1';
-                instruction.textContent = 'Muestra este cupón en caja antes de pagar para hacer válido tu beneficio.';
-                codeBox.classList.remove('hidden');
-                codeEl.textContent = uniqueCode;
-                timeEl.textContent = 'Generado el ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+            appHistory.unshift(record);
+            saveHistoryToStorage();
+
+            try {
+                localStorage.setItem(STORAGE_KEY_COOLDOWN, JSON.stringify({
+                    timestamp: Date.now(),
+                    recordId: record.id,
+                    prize: wonSegment.label,
+                    code: uniqueCode,
+                    date: fullTimestamp,
+                    isWin: wonSegment.isWin !== false,
+                    redeemed: false
+                }));
+            } catch (e) {}
+
+            showPrizeModal(wonSegment, uniqueCode, fullTimestamp, false);
+
+            if (wonSegment.isWin !== false) {
+                playWinFanfare();
                 launchConfetti();
-            } else {
-                subtitle.textContent = '¡Muchas gracias por participar!';
-                subtitle.className = 'text-xs font-bold uppercase tracking-widest text-slate-500 mb-1';
-                instruction.textContent = 'Esta vez no tocó premio, pero agradecemos muchísimo tu reseña en Google Maps.';
-                codeBox.classList.add('hidden');
             }
+        }
 
-            playWinSound(isWin);
+        function showPrizeModal(segment, code, timestampStr, isRedeemed) {
+            document.getElementById('prizeWonTitle').textContent = segment.label;
+            document.getElementById('uniquePrizeCode').textContent = code;
+            document.getElementById('prizeTimestamp').textContent = `Emitido el ${timestampStr}`;
+
+            const isWin = segment.isWin !== false;
+            document.getElementById('prizeModalSubtitle').textContent = isWin
+                ? '¡Felicidades! Has ganado'
+                : '¡Gracias por participar!';
+            document.getElementById('prizeModalInstruction').textContent = isWin
+                ? 'Muestra este cupón EN VIVO en caja antes de pagar. No se aceptan capturas.'
+                : 'Tu reseña en Google Maps nos ayuda muchísimo. ¡Te esperamos pronto!';
+
+            document.getElementById('couponCodeBox').classList.toggle('hidden', !isWin);
+            document.getElementById('redeemActionContainer').classList.toggle('hidden', !isWin);
+
+            updateRedeemButtonUI(isRedeemed);
+
+            clearInterval(liveClockInterval);
+            if (isWin) {
+                const tickClock = () => {
+                    const clockEl = document.getElementById('liveCouponClock');
+                    if (clockEl) {
+                        clockEl.textContent = new Date().toLocaleTimeString('es-AR', {
+                            hour: '2-digit', minute: '2-digit', second: '2-digit'
+                        });
+                    }
+                };
+                tickClock();
+                liveClockInterval = setInterval(tickClock, 1000);
+            }
 
             const modal = document.getElementById('prizeModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
+        function updateRedeemButtonUI(isRedeemed) {
+            const btn = document.getElementById('redeemCouponBtn');
+            if (!btn) return;
+            if (isRedeemed) {
+                btn.disabled = true;
+                btn.className = 'w-full py-3.5 px-6 rounded-2xl font-display font-bold text-sm sm:text-base text-emerald-800 bg-emerald-100 border border-emerald-300 cursor-not-allowed';
+                btn.textContent = '✓ Cupón Canjeado y Validado en Caja';
+            } else {
+                btn.disabled = false;
+                btn.className = 'w-full py-3.5 px-6 rounded-2xl font-display font-bold text-sm sm:text-base text-zinc-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-md transition-all active:scale-[0.98]';
+                btn.textContent = 'Validar Canje en Caja (Marcar como Usado)';
+            }
+        }
+
+        function confirmCouponRedemption() {
+            const rec = getCooldownRecord();
+            if (!rec || rec.redeemed) return;
+
+            rec.redeemed = true;
+            try {
+                localStorage.setItem(STORAGE_KEY_COOLDOWN, JSON.stringify(rec));
+            } catch (e) {}
+
+            if (rec.recordId) {
+                const histItem = appHistory.find(h => h.id === rec.recordId);
+                if (histItem) {
+                    histItem.redeemed = true;
+                    saveHistoryToStorage();
+                }
+            }
+
+            updateRedeemButtonUI(true);
+            showToast('Cupón marcado como canjeado en caja');
+        }
+
+        function reopenLastCouponModal() {
+            const rec = getCooldownRecord();
+            if (!rec || !rec.prize) return;
+            showPrizeModal(
+                { label: rec.prize, isWin: rec.isWin !== false },
+                rec.code,
+                rec.date,
+                Boolean(rec.redeemed)
+            );
+        }
+
         function resetForNextCustomer() {
+            clearInterval(liveClockInterval);
             const modal = document.getElementById('prizeModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
 
-            // Reiniciar sesión
+            if (isCooldownActive()) {
+                checkAndRenderCooldown();
+            } else {
+                performFullCustomerReset();
+            }
+        }
+
+        function performFullCustomerReset() {
+            clearInterval(mapsUnlockTimer);
+
             currentSession = {
                 openedMaps: false,
+                mapsOpenedAt: 0,
                 confirmedReview: false,
                 name: '',
                 draftComment: '',
-                recordId: null
+                hasSpun: false
             };
 
-            // Limpiar formulario Paso 1
             document.getElementById('customerName').value = '';
             document.getElementById('draftCommentInput').value = '';
-            document.getElementById('confirmReviewCheckbox').checked = false;
-            document.getElementById('submitFeedbackBtn').disabled = true;
-            document.getElementById('mapsStatusHint').textContent = 'Se abrirá en una pestaña nueva. Al volver, confirma tu reseña abajo.';
 
-            // Restaurar botón de giro
+            const checkbox = document.getElementById('confirmReviewCheckbox');
+            const label = document.getElementById('confirmReviewLabel');
+            const textEl = document.getElementById('confirmReviewText');
+
+            checkbox.checked = false;
+            checkbox.disabled = true;
+            checkbox.classList.add('cursor-not-allowed');
+            checkbox.classList.remove('cursor-pointer');
+
+            label.classList.add('opacity-65', 'cursor-not-allowed', 'bg-slate-100', 'border-slate-200');
+            label.classList.remove('cursor-pointer', 'bg-emerald-50/80', 'border-emerald-200', 'hover:bg-emerald-100/70');
+
+            textEl.classList.add('text-slate-600');
+            textEl.classList.remove('text-slate-800');
+            textEl.textContent = 'Primero toca el botón de arriba para abrir Google Maps y dejar tu reseña.';
+
+            document.getElementById('mapsStatusHint').textContent = 'Primero abre Google Maps para dejar tu reseña y luego confirma abajo.';
+            document.getElementById('submitFeedbackBtn').disabled = true;
+
             const spinBtn = document.getElementById('spinButton');
             spinBtn.disabled = false;
-            spinBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+            spinBtn.classList.remove('opacity-75', 'cursor-not-allowed');
             document.getElementById('spinStatusText').textContent = '¡Mucha suerte! Tienes 1 tiro disponible';
 
-            // Volver a Paso 1
+            document.getElementById('cooldownSection').classList.add('hidden');
             document.getElementById('step2Section').classList.add('hidden');
             document.getElementById('step1Section').classList.remove('hidden');
 
             document.getElementById('stepBadge1').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-zinc-950 shadow-sm transition-all';
-            document.getElementById('stepConnector').className = 'w-8 h-0.5 bg-zinc-700 rounded-full';
+            document.getElementById('stepConnector').className = 'w-8 h-0.5 bg-zinc-700 rounded-full transition-all';
             document.getElementById('stepBadge2').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-zinc-800/90 text-zinc-400 border border-zinc-700/80 transition-all';
             document.getElementById('stepNum2').className = 'w-4 h-4 rounded-full bg-zinc-700 text-zinc-300 flex items-center justify-center text-[10px]';
         }
 
         // ==========================================
-        // 6. CONFETI DE CELEBRACIÓN
+        // 6. EFECTO DE CONFETI EN PANTALLA
         // ==========================================
         function launchConfetti() {
             const canvas = document.getElementById('confettiCanvas');
-            if (!canvas) return;
             const ctx = canvas.getContext('2d');
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
 
-            const colors = ['#FF5A1F', '#F59E0B', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6'];
-            const particles = Array.from({ length: 110 }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height - canvas.height,
-                w: Math.random() * 10 + 6,
-                h: Math.random() * 6 + 4,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                vx: (Math.random() - 0.5) * 4,
-                vy: Math.random() * 4 + 3,
-                angle: Math.random() * 360,
-                spin: (Math.random() - 0.5) * 10
-            }));
+            const colors = ['#F5E9C8', '#F59E0B', '#EF4444', '#10B981', '#3B82F6', '#FBBF24'];
+            const particles = [];
 
-            let frame = 0;
+            for (let i = 0; i < 110; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2 + 40,
+                    vx: (Math.random() - 0.5) * 18,
+                    vy: (Math.random() - 1.1) * 18,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    gravity: 0.42,
+                    opacity: 1
+                });
+            }
+
             function renderConfetti() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let activeCount = 0;
+
                 particles.forEach(p => {
+                    if (p.opacity <= 0) return;
+                    activeCount++;
+
                     p.x += p.vx;
                     p.y += p.vy;
-                    p.angle += p.spin;
+                    p.vy += p.gravity;
+                    p.vx *= 0.98;
+                    p.rotation += p.rotSpeed;
+
+                    if (p.y > canvas.height - 60) {
+                        p.opacity -= 0.03;
+                    }
 
                     ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.opacity);
                     ctx.translate(p.x, p.y);
-                    ctx.rotate((p.angle * Math.PI) / 180);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
                     ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
                     ctx.restore();
                 });
 
-                frame++;
-                if (frame < 160) {
+                if (activeCount > 0) {
                     requestAnimationFrame(renderConfetti);
                 } else {
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                 }
             }
+
             requestAnimationFrame(renderConfetti);
         }
 
@@ -1189,11 +1518,18 @@
         // 7. PANEL DE ADMINISTRACIÓN E HISTORIAL
         // ==========================================
         function openAdminModal() {
-            renderHistoryStatsAndList();
-            renderSettingsForm();
-            const modal = document.getElementById('adminModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            requestPinVerification(
+                'Panel de Administración',
+                'Ingresa el PIN de 8 dígitos del local para abrir la configuración y métricas.',
+                () => {
+                    renderHistoryStatsAndList();
+                    renderSettingsForm();
+                    switchAdminTab('history');
+                    const modal = document.getElementById('adminModal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            );
         }
 
         function closeAdminModal() {
@@ -1218,7 +1554,7 @@
 
         function renderHistoryStatsAndList() {
             const totalReviews = appHistory.length;
-            const totalPrizes = appHistory.filter(item => item.code && item.code !== '-' && item.code !== 'SIN-PREMIO').length;
+            const totalPrizes = appHistory.filter(r => r.code && r.code !== '-' && r.code !== 'SIN-PREMIO').length;
 
             document.getElementById('statAvgRating').textContent = totalReviews > 0 ? '5.0' : '0.0';
             document.getElementById('statTotalReviews').textContent = totalReviews;
@@ -1226,12 +1562,17 @@
 
             const container = document.getElementById('historyListContainer');
             if (totalReviews === 0) {
-                container.innerHTML = '<div class="text-center py-8 text-sm text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">Aún no hay participaciones registradas.</div>';
+                container.innerHTML = `
+                    <div class="text-center py-8 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                        <p class="text-sm font-medium text-slate-500">Aún no hay calificaciones registradas.</p>
+                        <p class="text-xs text-slate-400 mt-1">Cuando los clientes completen la encuesta aparecerán aquí.</p>
+                    </div>
+                `;
                 return;
             }
 
             container.innerHTML = appHistory.map(item => `
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-bold text-sm text-slate-800">${escapeHtml(item.name)}</span>
@@ -1244,7 +1585,9 @@
                         <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs">
                             ${escapeHtml(item.prize)}
                         </span>
-                        <span class="block text-[11px] font-mono text-slate-500 mt-0.5">${escapeHtml(item.code)}</span>
+                        <span class="block text-[11px] font-mono text-slate-500 mt-0.5">
+                            ${escapeHtml(item.code)} ${item.redeemed ? '· ✓ Canjeado' : ''}
+                        </span>
                     </div>
                 </div>
             `).join('');
@@ -1253,14 +1596,20 @@
         function renderSettingsForm() {
             document.getElementById('adminBusinessInput').value = appSettings.businessName;
             document.getElementById('adminGoogleMapsUrlInput').value = appSettings.googleMapsUrl;
+            document.getElementById('adminNewPinInput').value = appSettings.adminPin || DEFAULT_ADMIN_PIN;
 
             const list = document.getElementById('prizesEditorList');
             list.innerHTML = appSettings.prizes.map((prize, idx) => `
                 <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 prize-row">
-                    <input type="color" value="${prize.color}" class="w-9 h-9 rounded-lg border-0 cursor-pointer shrink-0 prize-color">
+                    <input type="color" value="${prize.color}" class="w-8 h-9 rounded-lg border-0 cursor-pointer shrink-0 prize-color">
                     <input type="text" value="${escapeHtml(prize.label)}" maxlength="28" placeholder="Nombre del premio"
-                        class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm font-medium bg-white prize-label">
-                    <label class="flex items-center gap-1 text-xs text-slate-600 font-medium px-1.5 shrink-0 cursor-pointer" title="¿Entrega cupón de premio?">
+                        class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-medium bg-white prize-label">
+                    <div class="flex items-center gap-1 shrink-0" title="Peso / Probabilidad relativa">
+                        <span class="text-[10px] text-slate-400 font-bold">Peso</span>
+                        <input type="number" min="1" max="100" value="${Math.max(1, Number(prize.weight) || 10)}"
+                            class="w-14 px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-center bg-white prize-weight">
+                    </div>
+                    <label class="flex items-center gap-1 text-xs text-slate-600 font-medium px-1 shrink-0 cursor-pointer" title="¿Entrega cupón de premio?">
                         <input type="checkbox" ${prize.isWin !== false ? 'checked' : ''} class="accent-emerald-600 prize-iswin">
                         <span>Premio</span>
                     </label>
@@ -1284,10 +1633,15 @@
             const row = document.createElement('div');
             row.className = 'flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 prize-row';
             row.innerHTML = `
-                <input type="color" value="${randomColor}" class="w-9 h-9 rounded-lg border-0 cursor-pointer shrink-0 prize-color">
+                <input type="color" value="${randomColor}" class="w-8 h-9 rounded-lg border-0 cursor-pointer shrink-0 prize-color">
                 <input type="text" value="Nuevo Beneficio" maxlength="28" placeholder="Nombre del premio"
-                    class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm font-medium bg-white prize-label">
-                <label class="flex items-center gap-1 text-xs text-slate-600 font-medium px-1.5 shrink-0 cursor-pointer">
+                    class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm font-medium bg-white prize-label">
+                <div class="flex items-center gap-1 shrink-0" title="Peso / Probabilidad relativa">
+                    <span class="text-[10px] text-slate-400 font-bold">Peso</span>
+                    <input type="number" min="1" max="100" value="10"
+                        class="w-14 px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-center bg-white prize-weight">
+                </div>
+                <label class="flex items-center gap-1 text-xs text-slate-600 font-medium px-1 shrink-0 cursor-pointer">
                     <input type="checkbox" checked class="accent-emerald-600 prize-iswin">
                     <span>Premio</span>
                 </label>
@@ -1312,9 +1666,15 @@
             const businessName = document.getElementById('adminBusinessInput').value.trim() || DEFAULT_SETTINGS.businessName;
             const rawUrl = document.getElementById('adminGoogleMapsUrlInput').value.trim();
             const validUrl = sanitizeGoogleMapsUrl(rawUrl);
+            const newPin = document.getElementById('adminNewPinInput').value.trim();
 
             if (!validUrl) {
                 showToast('Ingresa una URL válida de Google Maps (ej. https://...)');
+                return;
+            }
+
+            if (!/^\d{8}$/.test(newPin)) {
+                showToast('El PIN de seguridad debe tener exactamente 8 dígitos numéricos');
                 return;
             }
 
@@ -1324,8 +1684,9 @@
                 const label = row.querySelector('.prize-label').value.trim();
                 const color = row.querySelector('.prize-color').value;
                 const isWin = row.querySelector('.prize-iswin').checked;
+                const weight = Math.max(1, Math.min(100, parseInt(row.querySelector('.prize-weight').value, 10) || 10));
                 if (label) {
-                    updatedPrizes.push({ label, color, isWin });
+                    updatedPrizes.push({ label, color, isWin, weight });
                 }
             });
 
@@ -1337,6 +1698,7 @@
             appSettings = {
                 businessName,
                 googleMapsUrl: validUrl,
+                adminPin: newPin,
                 prizes: updatedPrizes
             };
 
@@ -1454,6 +1816,7 @@
 
         window.onload = function () {
             applySettingsToUI();
+            checkAndRenderCooldown();
         };
     </script>
 </body>
